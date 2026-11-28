@@ -14,6 +14,31 @@ npm start          # avvia la build
 PREVIEW_EXPORT=1 npm run build   # export statico in out/ (percorsi relativi)
 ```
 
+## Deploy su Vercel
+
+Configurazione già nel repository:
+
+- `vercel.json`: framework Next.js, installazione con `npm ci`, funzioni nella regione `iad1`
+  (la stessa di core829.net, così l'inoltro al CRM fa il percorso più breve), timeout 15 s per
+  `/api/contact`, cache di un anno per i file del logo in `/brand`.
+- `next.config.ts`: intestazioni di sicurezza (CSP, HSTS, X-Frame-Options, Referrer-Policy,
+  Permissions-Policy) allineate a core829.net.
+- `package.json`: Node.js 22.x (`engines`).
+
+Passi:
+
+1. Vercel → **Add New… → Project** → importare `core829digital/ecommerce.core829.net`.
+   Lasciare le impostazioni proposte (vengono lette da `vercel.json`) e premere **Deploy**.
+2. Variabili d'ambiente: **nessuna obbligatoria**. Il modulo usa già `https://core829.net/api/contact`.
+   `CRM_CONTACT_URL` e `CRM_API_KEY` servono solo per cambiare destinazione (vedi `.env.example`).
+3. Progetto → **Settings → Domains** → aggiungere `ecommerce.core829.net`.
+4. Nel DNS di core829.net creare il record indicato da Vercel, di norma:
+   `CNAME  ecommerce  →  cname.vercel-dns.com`
+   (se il dominio core829.net è già gestito dai nameserver Vercel, il record viene creato da solo).
+5. A dominio attivo: un invio di prova dal modulo e controllo dell'arrivo nel CRM.
+
+Ogni push su `main` pubblica in produzione; ogni altro ramo o pull request riceve un link di anteprima.
+
 ## Struttura
 
 - `lib/content.ts`: **tutti i testi** della pagina (modifica qui il copy).
