@@ -56,7 +56,7 @@ export default function Cases() {
                       <span className="grid gap-2">
                         {c.did.map((d) => (
                           <span key={d} className="flex items-start gap-2.5 text-[14px] text-fg/90">
-                            <Icon name="check" size={16} className="mt-0.5 shrink-0 text-accent" />
+                            <Icon name="check" size={16} className="mt-0.5 shrink-0 text-positive" />
                             {d}
                           </span>
                         ))}

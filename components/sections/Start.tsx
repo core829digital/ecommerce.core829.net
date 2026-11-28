@@ -5,7 +5,7 @@ import { site, start } from "@/lib/content";
 import MagneticButton from "../ui/MagneticButton";
 import { Eyebrow, FadeUp, LineReveal } from "../ui/Reveal";
 
-/** Come cominciare: 3 passi + garanzia "soddisfatti o rimborsati". */
+/** Come cominciare: 3 passi + garanzia "soddisfatti o continuiamo gratis". */
 export default function Start() {
   return (
     <section id="come-cominciare" data-scene='{"morph":3,"x":2.6,"y":0,"scale":0.8,"opacity":0.4}' className="relative z-10 py-24 md:py-32">
@@ -41,7 +41,7 @@ export default function Start() {
         <FadeUp className="mt-14 md:mt-20">
           <div className="flex flex-col gap-6 rounded-card border border-line bg-bg-elev/85 p-6 backdrop-blur-md md:flex-row md:items-center md:justify-between md:p-8">
             <div className="flex items-start gap-5">
-              <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-accent text-accent-ink">
+              <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-positive text-positive-ink">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden className="h-6 w-6">
                   <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
                   <path d="m9 12 2 2 4-4" />

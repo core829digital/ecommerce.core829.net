@@ -22,8 +22,11 @@
   /* testo su rosso: Ink (contrasto 4.9:1, AA) — il Paper su rosso si ferma a 3.5:1 */
   --accent-ink: #141416;
   --accent-soft: rgba(255, 39, 67, 0.14);
-  /* "il solito modo" / negativo: grigio neutro, così il rosso resta solo positivo */
+  /* "il solito modo" / negativo: grigio neutro */
   --negative: #7a7a80;
+  /* conferme e spunte: verde (il rosso del brand non deve far pensare a un errore) */
+  --positive: #34d399;
+  --positive-ink: #07251a;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   color-scheme: dark;
 }
@@ -44,6 +47,8 @@
   --color-accent-hover: var(--accent-hover);
   --color-accent-text: var(--accent-text);
   --color-negative: var(--negative);
+  --color-positive: var(--positive);
+  --color-positive-ink: var(--positive-ink);
   --color-accent-ink: var(--accent-ink);
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, "SFMono-Regular", monospace;

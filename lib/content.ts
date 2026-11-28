@@ -129,7 +129,7 @@ export const hero = {
 };
 
 /** Le tre promesse ripetute in hero e in "Come cominciare". */
-export const offers = ["Prima chiamata gratuita", "Bozza gratuita del tuo e-commerce", "Soddisfatti o rimborsati"];
+export const offers = ["Prima chiamata gratuita", "Bozza gratuita del tuo e-commerce", "Soddisfatti o continuiamo gratis"];
 
 export const marquee = [
   "Sviluppo su misura",
@@ -232,14 +232,14 @@ export const cases: { eyebrow: string; title: string[]; items: CaseStudy[]; all:
       tags: ["E-commerce", "Marketing"],
     },
     {
-      name: "Giemme Doors & Service",
-      url: "https://core829.net/it#cliente-giemme-doors",
-      domain: "giemmedoors.it",
-      thumb: "/clients/giemmedoors.it.webp",
-      tagline: "Porte da interno e porte blindate a Foligno",
-      summary: "Uno showroom che funziona online: prodotti, preventivi e contatto in un clic.",
-      did: ["Configuratore per i preventivi online", "Contatto rapido via WhatsApp", "Pagine legali GDPR e SEO di base"],
-      tags: ["Web design", "Preventivi online"],
+      name: "DBYoung",
+      url: "https://www.dbyoung.it",
+      domain: "dbyoung.it",
+      thumb: "/clients/dbyoung.it.webp",
+      tagline: "Sito e negozio online dell'artista Dimitri Boutourline",
+      summary: "Un negozio di musica dove si ascolta, si paga online e si scarica con licenza.",
+      did: ["Shop di beat, sample pack e colonne sonore", "Pagamenti online con Stripe e licenza via email", "Area clienti e pannello di gestione"],
+      tags: ["E-commerce", "Web app"],
     },
   ],
   all: "Guarda tutti i 15 progetti",
@@ -334,8 +334,8 @@ export const start = {
     { n: "02", title: "Bozza gratuita", body: "Ricevi la bozza del tuo e-commerce e un preventivo chiaro, senza costi nascosti." },
     { n: "03", title: "Si parte", body: "Costruiamo il tuo negozio insieme. Tu segui ogni passo, noi pensiamo al resto." },
   ],
-  guaranteeTitle: "Soddisfatti o rimborsati",
-  guaranteeBody: "Se il lavoro non ti soddisfa, ti restituiamo i soldi. Le condizioni sono scritte in modo chiaro nel preventivo, prima di iniziare.",
+  guaranteeTitle: "Soddisfatti o continuiamo gratis",
+  guaranteeBody: "Se il risultato non ti convince, continuiamo a lavorarci senza costi in più, finché non è come lo abbiamo concordato insieme. E approvi ogni passaggio, così non ci sono sorprese alla fine.",
   cta: "Prenota la chiamata gratuita",
 };
 
@@ -405,8 +405,8 @@ export const faq = {
       a: "Sì. Con l'audit gratuito troviamo cosa frena le vendite e ti diciamo se conviene migliorarlo o rifarlo.",
     },
     {
-      q: "Come funziona \"soddisfatti o rimborsati\"?",
-      a: "Se il lavoro non ti soddisfa, ti restituiamo i soldi. Trovi le condizioni scritte nel preventivo, prima di firmare.",
+      q: "E se il risultato non mi soddisfa?",
+      a: "Continuiamo a lavorarci gratis finché non corrisponde a quanto concordato nel preventivo. E siccome approvi ogni passaggio, dalla bozza al negozio finito, ce ne accorgiamo subito.",
     },
   ],
 };

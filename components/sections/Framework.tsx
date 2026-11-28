@@ -51,7 +51,7 @@ function PhaseCard({ p, compact }: { p: Phase; compact?: boolean }) {
         <ul className={clsx("grid gap-x-6 gap-y-2.5", !compact && "sm:grid-cols-2")}>
           {p.deliverables.map((d) => (
             <li key={d} className="flex items-start gap-2.5 text-[14px] text-fg/90">
-              <Icon name="check" size={16} className="mt-0.5 shrink-0 text-accent" />
+              <Icon name="check" size={16} className="mt-0.5 shrink-0 text-positive" />
               {d}
             </li>
           ))}

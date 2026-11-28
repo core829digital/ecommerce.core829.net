@@ -238,8 +238,8 @@ export default function BuildDemo() {
             </div>
 
             {/* notifica ordine */}
-            <div data-toast className="absolute top-12 right-3 left-3 z-30 flex items-center gap-3 rounded-inner border border-accent/30 bg-bg-elev/95 p-3 shadow-[0_20px_50px_-10px_rgba(0,0,0,0.8)] backdrop-blur-md lg:top-14 lg:right-5 lg:left-auto lg:w-[300px]">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-accent text-accent-ink">
+            <div data-toast className="absolute top-12 right-3 left-3 z-30 flex items-center gap-3 rounded-inner border border-positive/30 bg-bg-elev/95 p-3 shadow-[0_20px_50px_-10px_rgba(0,0,0,0.8)] backdrop-blur-md lg:top-14 lg:right-5 lg:left-auto lg:w-[300px]">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-positive text-positive-ink">
                 <Icon name="check" />
               </span>
               <div className="min-w-0">

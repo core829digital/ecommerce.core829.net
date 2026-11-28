@@ -27,7 +27,7 @@ export default function Resources() {
             return (
               <FadeUp key={r.title} delay={i * 0.1}>
                 <article className={clsx("rounded-card border bg-bg-elev/85 p-6 backdrop-blur-md transition-colors duration-500 md:p-7", isOpen ? "border-accent/40" : "border-line")}>
-                  <span className="flex h-11 w-11 items-center justify-center rounded-full bg-accent/15 text-accent">
+                  <span className={clsx("flex h-11 w-11 items-center justify-center rounded-full", r.kind === "list" ? "bg-positive/15 text-positive" : "bg-accent/15 text-accent")}>
                     <Icon name={r.kind === "link" ? "data" : "check"} size={20} />
                   </span>
                   <h3 className="mt-6 text-[22px] leading-tight font-medium tracking-[-0.03em]">{r.title}</h3>

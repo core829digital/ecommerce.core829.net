@@ -22,7 +22,7 @@ export default function Gift() {
               <ul className="mt-7 flex flex-wrap gap-2">
                 {gift.points.map((p) => (
                   <li key={p} className="inline-flex items-center gap-2 rounded-full border border-line bg-bg/60 py-1.5 pr-4 pl-2 text-[14px]">
-                    <span className="flex h-5 w-5 items-center justify-center rounded-full bg-accent text-accent-ink">
+                    <span className="flex h-5 w-5 items-center justify-center rounded-full bg-positive text-positive-ink">
                       <Icon name="check" size={12} />
                     </span>
                     {p}

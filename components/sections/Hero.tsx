@@ -86,7 +86,7 @@ export default function Hero() {
           <ul className="flex flex-wrap gap-2">
             {offers.map((o) => (
               <li key={o} className="inline-flex items-center gap-2 rounded-full border border-line bg-white/[0.03] py-1.5 pr-3.5 pl-2 text-[13px] text-fg/90 backdrop-blur-md">
-                <span className="flex h-5 w-5 items-center justify-center rounded-full bg-accent text-accent-ink">
+                <span className="flex h-5 w-5 items-center justify-center rounded-full bg-positive text-positive-ink">
                   <Icon name="check" size={12} />
                 </span>
                 {o}
