@@ -1,0 +1,203 @@
+@import "tailwindcss";
+
+/* ───────────────────────── Design tokens ─────────────────────────
+ * Palette ufficiale CORE829 (da core829.net):
+ * Ink #141416 · Ink soft #1d1d20 · Paper #f8f8f8 · On-ink muted #a8a8ad
+ * Racing Red #ff2743 · Red hover #d31b37
+ * Sezioni scure "ink" del brand: testo Paper, accento Racing Red.
+ */
+:root {
+  --bg: #141416;
+  --bg-elev: #1d1d20;
+  --bg-card: rgba(248, 248, 248, 0.035);
+  --line: rgba(248, 248, 248, 0.09);
+  --line-strong: rgba(248, 248, 248, 0.16);
+  --fg: #f8f8f8;
+  --fg-muted: #a8a8ad;
+  --fg-dim: rgba(248, 248, 248, 0.4);
+  --accent: #ff2743;
+  --accent-hover: #d31b37;
+  /* rosso per testo/hover: chiaro su Ink (#ff5b72), scuro su Paper (#d31b37), come su core829.net */
+  --accent-text: #ff5b72;
+  /* testo su rosso: Ink (contrasto 4.9:1, AA) — il Paper su rosso si ferma a 3.5:1 */
+  --accent-ink: #141416;
+  --accent-soft: rgba(255, 39, 67, 0.14);
+  /* "il solito modo" / negativo: grigio neutro, così il rosso resta solo positivo */
+  --negative: #7a7a80;
+  --radius: 22px;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-elev: var(--bg-elev);
+  --color-card: var(--bg-card);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-fg: var(--fg);
+  --color-muted: var(--fg-muted);
+  --color-dim: var(--fg-dim);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-text: var(--accent-text);
+  --color-negative: var(--negative);
+  --color-accent-ink: var(--accent-ink);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, "SFMono-Regular", monospace;
+}
+
+/* ───────────────────────── Base ───────────────────────── */
+html {
+  background: var(--bg);
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+}
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Tema chiaro "Paper" (footer), valori identici a :root di core829.net */
+.theme-paper {
+  --bg: #f8f8f8;
+  --bg-elev: #efeff0;
+  --line: #e2e2e4;
+  --line-strong: rgba(20, 20, 22, 0.28);
+  --fg: #141416;
+  --fg-muted: #58585d;
+  --fg-dim: rgba(20, 20, 22, 0.45);
+  --accent-text: #d31b37;
+  color-scheme: light;
+}
+
+/* ───────────────────────── Utilities ───────────────────────── */
+.container-core829 {
+  width: 100%;
+  padding-inline: clamp(1.25rem, 0.5rem + 3.6vw, 7rem);
+}
+
+.container-x {
+  width: 100%;
+  max-width: 1320px;
+  margin-inline: auto;
+  padding-inline: 20px;
+}
+@media (min-width: 768px) {
+  .container-x {
+    padding-inline: 40px;
+  }
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+}
+
+/* Parola in evidenza: stesso Inter, solo colore Racing Red (il brand non usa font serif). */
+.accent-word {
+  font-weight: inherit;
+  letter-spacing: inherit;
+}
+
+.text-gradient {
+  background: linear-gradient(100deg, var(--fg) 0%, var(--fg) 35%, var(--accent) 70%, #ff8597 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.glass {
+  background: linear-gradient(180deg, rgba(29, 29, 32, 0.9), rgba(20, 20, 22, 0.94));
+  border: 1px solid var(--line);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+}
+
+.grain::after {
+  /* resta dentro il viewport (inset: 0): un livello più grande dello schermo
+     allargava la pagina su mobile. Si anima la posizione della texture, non il livello. */
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  animation: grain 8s steps(10) infinite;
+}
+@keyframes grain {
+  0%, 100% { background-position: 0 0; }
+  20% { background-position: -37px 23px; }
+  40% { background-position: 29px -41px; }
+  60% { background-position: -23px 43px; }
+  80% { background-position: 41px -13px; }
+}
+
+/* Marquee */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 38s linear infinite;
+}
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+
+/* Split text lines */
+.split-line {
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+/* Hide native cursor only when the custom cursor is active */
+html.has-cursor,
+html.has-cursor a,
+html.has-cursor button {
+  cursor: none;
+}
+
+/* ───────────────────────── Reduced motion ───────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  .marquee-track {
+    animation: none;
+  }
+}
