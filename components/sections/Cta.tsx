@@ -3,7 +3,8 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { useState } from "react";
 import clsx from "clsx";
-import { cta as c, site } from "@/lib/content";
+import { cta as c, interests, site } from "@/lib/content";
+import WhatsAppIcon from "../ui/WhatsAppIcon";
 import Icon from "../ui/Icon";
 import { Eyebrow, LineReveal } from "../ui/Reveal";
 
@@ -23,7 +24,9 @@ type FieldProps = {
 function Field({ label, name, type = "text", required, textarea, autoComplete, inputMode, invalid }: FieldProps) {
   const id = `f-${name}`;
   const cls = clsx(
-    "peer w-full rounded-2xl border bg-white/[0.03] px-4 pt-6 pb-2.5 text-[16px] text-fg outline-none transition-colors placeholder-transparent focus:bg-white/[0.05]",
+    // campi su una riga a pillola (come i pulsanti), area di testo con il raggio interno delle card
+    textarea ? "rounded-inner" : "rounded-full",
+    "peer w-full border bg-white/[0.03] px-5 pt-6 pb-2.5 text-[16px] text-fg outline-none transition-colors placeholder-transparent focus:bg-white/[0.05]",
     invalid ? "border-accent" : "border-line focus:border-accent/60",
   );
   const common = { id, name, required, placeholder: label, "aria-invalid": invalid || undefined };
@@ -34,7 +37,7 @@ function Field({ label, name, type = "text", required, textarea, autoComplete, i
       ) : (
         <input {...common} type={type} autoComplete={autoComplete} inputMode={inputMode} className={cls} />
       )}
-      <span className="pointer-events-none absolute top-2 left-4 text-[11px] text-dim transition-all peer-placeholder-shown:top-4 peer-placeholder-shown:text-[15px] peer-focus:top-2 peer-focus:text-[11px] peer-focus:text-accent">
+      <span className="pointer-events-none absolute top-2 left-5 text-[11px] text-dim transition-all peer-placeholder-shown:top-4 peer-placeholder-shown:text-[15px] peer-focus:top-2 peer-focus:text-[11px] peer-focus:text-accent">
         {label}
         {required && " *"}
       </span>
@@ -51,6 +54,7 @@ type Status = "idle" | "submitting" | "success" | "validation" | "rate" | "error
 export default function Cta() {
   const [status, setStatus] = useState<Status>("idle");
   const [invalid, setInvalid] = useState<string[]>([]);
+  const [interest, setInterest] = useState<string>(interests[0]);
 
   const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -66,6 +70,7 @@ export default function Cta() {
       message: get("message"),
       consent: fd.get("consent") === "on",
       hp: get("hp_website"),
+      interest,
     };
 
     // stessa validazione del server, per un riscontro immediato
@@ -113,6 +118,25 @@ export default function Cta() {
             className="mx-auto mt-6 text-[15vw] leading-[0.88] font-medium tracking-[-0.06em] md:text-[10vw] xl:text-[150px]"
           />
           <p className="mx-auto mt-8 max-w-[44ch] text-[16px] leading-relaxed text-muted md:text-[18px]">{c.sub}</p>
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+            <a
+              href={site.booking}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex h-12 items-center gap-2 rounded-full border border-accent bg-accent px-6 text-[15px] font-medium text-accent-ink transition-colors hover:bg-[#141416] hover:text-[#f8f8f8]"
+            >
+              Prenota la chiamata gratuita
+            </a>
+            <a
+              href={site.whatsapp.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex h-12 items-center gap-2 rounded-full border border-fg/70 px-6 text-[15px] text-fg transition-colors hover:bg-fg hover:text-bg"
+            >
+              <WhatsAppIcon className="h-[18px] w-[18px] text-[#25D366]" />
+              WhatsApp {site.whatsapp.number}
+            </a>
+          </div>
         </div>
 
         <motion.div
@@ -120,11 +144,28 @@ export default function Cta() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "0px 0px -10% 0px" }}
           transition={{ duration: 1.1, ease: EASE }}
-          className="glass relative mx-auto mt-14 max-w-[780px] rounded-[28px] p-5 md:mt-20 md:p-10"
+          className="glass relative mx-auto mt-14 max-w-[780px] rounded-card p-5 md:mt-20 md:p-10"
         >
           <AnimatePresence mode="wait">
             {status !== "success" ? (
               <motion.form key="form" onSubmit={onSubmit} noValidate exit={{ opacity: 0, y: -10 }} className="grid gap-3 md:grid-cols-2">
+                <fieldset className="md:col-span-2">
+                  <legend className="mb-3 text-[13px] text-muted">{c.form.interest}</legend>
+                  <div className="flex flex-wrap gap-2">
+                    {interests.map((it) => (
+                      <label
+                        key={it}
+                        className={clsx(
+                          "inline-flex h-11 cursor-pointer items-center gap-2 rounded-full border px-5 text-[14px] transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-accent",
+                          interest === it ? "border-accent bg-accent text-accent-ink" : "border-line bg-white/[0.03] text-fg hover:border-fg/50",
+                        )}
+                      >
+                        <input type="radio" name="interest" value={it} checked={interest === it} onChange={() => setInterest(it)} className="sr-only" />
+                        {it}
+                      </label>
+                    ))}
+                  </div>
+                </fieldset>
                 <Field label={c.form.name} name="name" required autoComplete="name" invalid={invalid.includes("name")} />
                 <Field label={c.form.company} name="company" autoComplete="organization" />
                 <Field label={c.form.email} name="email" type="email" required autoComplete="email" invalid={invalid.includes("email")} />
@@ -162,7 +203,7 @@ export default function Cta() {
 
                 <div aria-live="polite" className="md:col-span-2">
                   {errorText && (
-                    <p role="alert" className="rounded-2xl border border-accent/40 bg-accent/[0.08] px-4 py-3 text-[14px] leading-snug text-fg">
+                    <p role="alert" className="rounded-inner border border-accent/40 bg-accent/[0.08] px-4 py-3 text-[14px] leading-snug text-fg">
                       {errorText}
                       {status === "error" && (
                         <>

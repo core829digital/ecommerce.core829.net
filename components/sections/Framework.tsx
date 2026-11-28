@@ -12,7 +12,7 @@ function PhaseCard({ p, compact }: { p: Phase; compact?: boolean }) {
   return (
     <article
       className={clsx(
-        "relative flex h-full flex-col overflow-hidden rounded-[28px] border border-line bg-bg-elev/95",
+        "relative flex h-full flex-col overflow-hidden rounded-card border border-line bg-bg-elev/95",
         compact ? "p-6" : "p-10 xl:p-12",
       )}
     >
@@ -41,7 +41,7 @@ function PhaseCard({ p, compact }: { p: Phase; compact?: boolean }) {
 
       <p className={clsx("relative mt-6 max-w-[46ch] leading-relaxed text-muted", compact ? "text-[15px]" : "text-[17px]")}>{p.body}</p>
 
-      <div className="relative mt-6 flex items-start gap-3 rounded-2xl border border-accent/20 bg-accent/[0.06] p-4">
+      <div className="relative mt-6 flex flex-col items-start gap-1.5 rounded-inner border border-accent/20 bg-accent/[0.06] p-4 sm:flex-row sm:gap-3">
         <span className="mt-0.5 font-mono text-[10px] tracking-[0.14em] whitespace-nowrap text-accent uppercase">In parole semplici</span>
         <p className="text-[14px] leading-snug text-fg/90">{p.simple}</p>
       </div>
@@ -85,7 +85,8 @@ export default function Framework() {
           scrollTrigger: {
             trigger: el,
             start: "top top",
-            end: () => "+=" + distance(),
+            // lo scroll verticale è il 55% dello spostamento orizzontale: stessa animazione, pagina più corta
+            end: () => "+=" + distance() * 0.55,
             pin: true,
             scrub: 0.9,
             anticipatePin: 1,
@@ -180,12 +181,16 @@ export default function Framework() {
           lines={[framework.title[0], <span key="t" className="accent-word text-accent">{framework.title[1]}</span>]}
           className="mt-6 text-[13vw] leading-[0.92] font-medium tracking-[-0.055em] md:text-[8vw]"
         />
-        <div className="mt-14 space-y-6">
+        <p className="eyebrow mt-8 flex items-center gap-2 md:hidden" aria-hidden>
+          Scorri per vedere tutto
+          <svg width="22" height="8" viewBox="0 0 28 10" fill="none"><path d="M0 5h26m0 0L22 1m4 4-4 4" stroke="currentColor" strokeWidth="1.2" /></svg>
+        </p>
+        <div className="no-scrollbar mt-6 -mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-2 md:mx-0 md:mt-14 md:block md:space-y-6 md:overflow-visible md:px-0 md:pb-0">
           {framework.phases.map((p, i) => (
             <div
               key={p.letter}
               data-scene={JSON.stringify({ morph: i, x: 0, y: 0, scale: 1.25, opacity: 0.5 })}
-              className="md:sticky"
+              className="w-[86%] shrink-0 snap-center md:sticky md:w-auto"
               style={{ top: `${84 + i * 14}px` }}
             >
               <PhaseCard p={p} compact />

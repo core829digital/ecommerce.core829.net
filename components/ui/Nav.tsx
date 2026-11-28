@@ -6,6 +6,7 @@ import clsx from "clsx";
 import { header, nav, site } from "@/lib/content";
 import { useIntroDone } from "@/lib/intro";
 import { LogoSymbol } from "./Logo";
+import WhatsAppIcon from "./WhatsAppIcon";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -103,14 +104,25 @@ export default function Nav() {
                 </svg>
                 <span className="sr-only 2xl:not-sr-only">{header.portal}</span>
               </a>
-              <a href={site.booking} target="_blank" rel="noopener noreferrer" className={clsx(btnBase, paper ? btnSecondaryLight : btnSecondaryDark)}>
-                {header.booking}
+              <a href={site.whatsapp.href} target="_blank" rel="noopener noreferrer" aria-label={`${header.whatsapp} ${site.whatsapp.number}`} className={clsx(btnBase, paper ? btnSecondaryLight : btnSecondaryDark)}>
+                <WhatsAppIcon className="h-4 w-4 text-[#25D366]" />
+                {header.whatsapp}
               </a>
-              <a href={`mailto:${site.salesEmail}`} className={clsx(btnBase, btnPrimary)}>
-                {header.sales}
+              <a href={site.booking} target="_blank" rel="noopener noreferrer" className={clsx(btnBase, btnPrimary)}>
+                {header.booking}
               </a>
             </div>
 
+            {/* sotto 1280px: WhatsApp come icona rotonda (colori originali del marchio) + Prenota */}
+            <a
+              href={site.whatsapp.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${header.whatsapp} ${site.whatsapp.number}`}
+              className="flex h-11 w-11 items-center justify-center rounded-full bg-[#25D366] text-white transition-transform duration-300 hover:scale-105 xl:hidden"
+            >
+              <WhatsAppIcon className="h-5 w-5" />
+            </a>
             <a href={site.booking} target="_blank" rel="noopener noreferrer" className={clsx(btnBase, btnPrimary, "hidden sm:inline-flex xl:hidden")}>
               {header.booking}
             </a>
@@ -168,11 +180,12 @@ export default function Nav() {
               ))}
             </ul>
             <div className="mt-8 flex flex-col gap-3">
-              <a href={site.booking} target="_blank" rel="noopener noreferrer" className={clsx(btnBase, btnSecondaryDark, "h-12 text-[11px]")}>
+              <a href={site.booking} target="_blank" rel="noopener noreferrer" className={clsx(btnBase, btnPrimary, "h-12 text-[11px]")}>
                 {header.booking}
               </a>
-              <a href={`mailto:${site.salesEmail}`} className={clsx(btnBase, btnPrimary, "h-12 text-[11px]")}>
-                {header.sales}
+              <a href={site.whatsapp.href} target="_blank" rel="noopener noreferrer" className={clsx(btnBase, btnSecondaryDark, "h-12 text-[11px]")}>
+                <WhatsAppIcon className="h-4 w-4 text-[#25D366]" />
+                {header.whatsapp} · {site.whatsapp.number}
               </a>
               <a href={site.portal} className={clsx(btnBase, btnGhostDark, "h-12 text-[11px]")}>
                 {header.portal}

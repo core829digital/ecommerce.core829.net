@@ -16,7 +16,7 @@ function ProductArt({ i }: { i: number }) {
     "from-[#2c2c30] to-[#141416]",
   ];
   return (
-    <div className={clsx("relative aspect-[3/2] w-full overflow-hidden rounded-[10px] bg-gradient-to-br lg:aspect-[4/5]", bgs[i])}>
+    <div className={clsx("relative aspect-[3/2] w-full overflow-hidden rounded-inner bg-gradient-to-br lg:aspect-[4/5]", bgs[i])}>
       {i === 0 && (
         <>
           <div className="absolute top-[38%] left-1/2 h-[42%] w-[56%] -translate-x-1/2 rounded-[8px] bg-gradient-to-br from-[#d9b48a] to-[#8a6340]" />
@@ -75,7 +75,7 @@ export default function BuildDemo() {
             scrollTrigger: {
               trigger: el,
               start: "top top",
-              end: "+=260%",
+              end: "+=160%",
               scrub: 0.8,
               pin: true,
               anticipatePin: 1,
@@ -156,13 +156,13 @@ export default function BuildDemo() {
         <div className="relative mx-auto w-full max-w-[400px] [perspective:1400px] lg:max-w-none">
           <div data-ring aria-hidden className="absolute top-1/2 left-1/2 -z-10 h-[120%] w-[120%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(255,39,67,0.16),transparent)] blur-2xl" />
 
-          <div data-device className="relative overflow-hidden rounded-[30px] border border-line-strong bg-[#18181b] shadow-[0_60px_120px_-30px_rgba(0,0,0,0.9)] lg:rounded-[18px]">
+          <div data-device className="relative overflow-hidden rounded-card border border-line-strong bg-[#18181b] shadow-[0_60px_120px_-30px_rgba(0,0,0,0.9)]">
             {/* barra del browser */}
             <div className="flex h-9 items-center gap-2 border-b border-line bg-white/[0.03] px-4">
               <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
               <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
               <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
-              <span className="ml-3 flex h-5 flex-1 items-center rounded-md bg-white/[0.05] px-3 font-mono text-[10px] text-dim">
+              <span className="ml-3 flex h-5 flex-1 items-center rounded-full bg-white/[0.05] px-3 font-mono text-[10px] text-dim">
                 <span className="mr-1.5 text-accent">●</span> iltuonegozio.com
               </span>
             </div>
@@ -188,7 +188,7 @@ export default function BuildDemo() {
               </div>
 
               {/* hero negozio */}
-              <div className="relative mt-3 overflow-hidden rounded-[12px]">
+              <div className="relative mt-3 overflow-hidden rounded-inner">
                 <div data-sk="hero" className="absolute inset-0 z-10 bg-[#232327]">
                   <div className="absolute bottom-5 left-5 space-y-2"><div className="h-4 w-40 rounded bg-white/10" /><div className="h-3 w-20 rounded bg-white/10" /></div>
                 </div>
@@ -208,7 +208,7 @@ export default function BuildDemo() {
               <div className="relative mt-3">
                 <div data-sk="grid" className="absolute inset-0 z-10 grid grid-cols-2 gap-2.5 lg:grid-cols-4 lg:gap-3">
                   {[0, 1, 2, 3].map((i) => (
-                    <div key={i} className={clsx("rounded-[10px] bg-[#232327]", i > 1 && "max-lg:hidden")} />
+                    <div key={i} className={clsx("rounded-inner bg-[#232327]", i > 1 && "max-lg:hidden")} />
                   ))}
                 </div>
                 <div className="grid grid-cols-2 gap-2.5 lg:grid-cols-4 lg:gap-3">
@@ -238,8 +238,8 @@ export default function BuildDemo() {
             </div>
 
             {/* notifica ordine */}
-            <div data-toast className="absolute top-12 right-3 left-3 z-30 flex items-center gap-3 rounded-2xl border border-accent/30 bg-bg-elev/95 p-3 shadow-[0_20px_50px_-10px_rgba(0,0,0,0.8)] backdrop-blur-md lg:top-14 lg:right-5 lg:left-auto lg:w-[300px]">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent text-accent-ink">
+            <div data-toast className="absolute top-12 right-3 left-3 z-30 flex items-center gap-3 rounded-inner border border-accent/30 bg-bg-elev/95 p-3 shadow-[0_20px_50px_-10px_rgba(0,0,0,0.8)] backdrop-blur-md lg:top-14 lg:right-5 lg:left-auto lg:w-[300px]">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-accent text-accent-ink">
                 <Icon name="check" />
               </span>
               <div className="min-w-0">

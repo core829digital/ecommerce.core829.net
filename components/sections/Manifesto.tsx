@@ -2,9 +2,9 @@
 
 import { useEffect, useRef } from "react";
 import { gsap } from "@/lib/gsap";
-import { manifesto } from "@/lib/content";
+import { mission } from "@/lib/content";
 
-/** Le parole si "accendono" una alla volta seguendo lo scroll. */
+/** La nostra missione: le parole si "accendono" una alla volta seguendo lo scroll. */
 export default function Manifesto() {
   const ref = useRef<HTMLParagraphElement>(null);
 
@@ -27,20 +27,20 @@ export default function Manifesto() {
     return () => ctx.revert();
   }, []);
 
-  const words = manifesto.split(" ");
-  const accent = new Set(["metodo:", "improvvisato.", "opposta."]);
+  const words = mission.text.split(" ");
+  const accent = new Set(["davvero:", "semplice"]);
 
   return (
     <section
-      id="metodo"
+      id="missione"
       data-scene='{"morph":0,"x":0,"y":0,"scale":1.6,"opacity":0.32}'
-      className="relative z-10 py-32 md:py-48"
+      className="relative z-10 py-24 md:py-36"
     >
       <div className="container-x">
         <p className="eyebrow mb-10 flex items-center gap-3">
-          <span className="h-1.5 w-1.5 rounded-full bg-accent" /> Il nostro punto di vista
+          <span className="h-1.5 w-1.5 rounded-full bg-accent" /> {mission.eyebrow}
         </p>
-        <p ref={ref} className="max-w-[22ch] text-[9vw] leading-[1.04] font-medium tracking-[-0.045em] md:text-[6vw] xl:text-[84px]">
+        <p ref={ref} className="max-w-[26ch] text-[8vw] leading-[1.08] font-medium tracking-[-0.04em] md:text-[4.6vw] xl:text-[64px]">
           {words.map((w, i) => (
             <span key={i}>
               <span data-w className={accent.has(w) ? "accent-word whitespace-nowrap text-accent" : "whitespace-nowrap"}>

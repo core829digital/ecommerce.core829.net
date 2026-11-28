@@ -24,12 +24,14 @@
   --accent-soft: rgba(255, 39, 67, 0.14);
   /* "il solito modo" / negativo: grigio neutro, così il rosso resta solo positivo */
   --negative: #7a7a80;
-  --radius: 22px;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   color-scheme: dark;
 }
 
 @theme inline {
+  /* forme: contenitori 28px, elementi dentro le card 20px, tutto il resto a pillola (rounded-full) */
+  --radius-card: 1.75rem;
+  --radius-inner: 1.25rem;
   --color-bg: var(--bg);
   --color-bg-elev: var(--bg-elev);
   --color-card: var(--bg-card);
@@ -172,6 +174,14 @@ body {
 }
 @keyframes marquee {
   to { transform: translateX(-50%); }
+}
+
+/* Carosello orizzontale (solo mobile): niente barra di scorrimento visibile */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 /* Split text lines */

@@ -71,5 +71,7 @@ nello stesso formato JSON: `name, email, company, service, budget, message, cons
 
 - Fare un invio di prova reale dal dominio di produzione e verificare che arrivi nel CRM (vedi sotto).
 - Validare i testi commerciali (es. "ti rispondiamo entro un giorno lavorativo").
+- Definire le condizioni di "Soddisfatti o rimborsati" e della bozza gratuita: la pagina rimanda al preventivo.
+- WhatsApp: numero in `lib/content.ts` (`site.whatsapp`), oggi +39 348 512 9616.
 - Immagine Open Graph per la condivisione social.
 - Facoltativi dal sito principale: selettore lingua, widget Trustpilot, banner cookie (se si aggiungono strumenti di tracciamento).

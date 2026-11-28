@@ -2,14 +2,14 @@ import Experience from "@/components/Experience";
 import Nav from "@/components/ui/Nav";
 import Hero from "@/components/sections/Hero";
 import Marquee from "@/components/sections/Marquee";
+import About from "@/components/sections/About";
 import Manifesto from "@/components/sections/Manifesto";
-import Stats from "@/components/sections/Stats";
-import FrameworkIntro from "@/components/sections/FrameworkIntro";
+import Cases from "@/components/sections/Cases";
 import Framework from "@/components/sections/Framework";
-import Services from "@/components/sections/Services";
 import BuildDemo from "@/components/sections/BuildDemo";
-import Compare from "@/components/sections/Compare";
-import Process from "@/components/sections/Process";
+import Gift from "@/components/sections/Gift";
+import Start from "@/components/sections/Start";
+import Resources from "@/components/sections/Resources";
 import Faq from "@/components/sections/Faq";
 import Cta from "@/components/sections/Cta";
 import Footer from "@/components/sections/Footer";
@@ -22,14 +22,14 @@ export default function Page() {
       <main>
         <Hero />
         <Marquee />
+        <About />
         <Manifesto />
-        <Stats />
-        <FrameworkIntro />
+        <Cases />
         <Framework />
-        <Services />
         <BuildDemo />
-        <Compare />
-        <Process />
+        <Gift />
+        <Start />
+        <Resources />
         <Faq />
         <Cta />
       </main>

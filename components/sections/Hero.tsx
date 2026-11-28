@@ -2,10 +2,12 @@
 
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
-import { hero, site } from "@/lib/content";
+import { hero, offers, site } from "@/lib/content";
 import { useIntroDone } from "@/lib/intro";
 import { LineReveal } from "../ui/Reveal";
 import MagneticButton from "../ui/MagneticButton";
+import WhatsAppIcon from "../ui/WhatsAppIcon";
+import Icon from "../ui/Icon";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -28,8 +30,8 @@ export default function Hero() {
           initial={{ opacity: 0, y: 14 }}
           animate={play ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.9, ease: EASE, delay: 0.1 }}
-          // badge "NUOVO" come nell'hero di core829.net: riquadro squadrato, mono maiuscolo
-          className="mb-6 inline-flex max-w-full items-center gap-2.5 border border-fg/30 bg-bg/40 px-3 py-1.5 backdrop-blur-md md:mb-8"
+          // badge "NUOVO": pillola come i pulsanti, mono maiuscolo
+          className="mb-6 inline-flex max-w-full items-center gap-2.5 rounded-full border border-fg/30 bg-bg/40 py-1.5 pr-4 pl-3 backdrop-blur-md md:mb-8"
         >
           <span aria-hidden className="h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
           <span className="font-mono text-[10px] tracking-[0.22em] text-fg uppercase sm:text-[11px]">{hero.eyebrow}</span>
@@ -41,8 +43,8 @@ export default function Hero() {
           delay={0.15}
           lines={hero.titleLines.map((l, i) =>
             i === 3 ? (
-              <span key={i}>
-                che <span className="accent-word text-accent">vendono.</span>
+              <span key={i} className="accent-word text-accent">
+                {l}
               </span>
             ) : (
               l
@@ -69,7 +71,10 @@ export default function Hero() {
             className="flex flex-wrap items-center gap-3"
           >
             <MagneticButton href={site.booking} external cursor="Prenota">{hero.ctaPrimary}</MagneticButton>
-            <MagneticButton href="#metodo" variant="ghost">{hero.ctaSecondary}</MagneticButton>
+            <MagneticButton href={site.whatsapp.href} external variant="ghost" cursor="WhatsApp">
+              <WhatsAppIcon className="h-[18px] w-[18px] text-[#25D366]" />
+              {hero.ctaWhatsapp}
+            </MagneticButton>
           </motion.div>
         </div>
 
@@ -77,17 +82,26 @@ export default function Hero() {
           initial={{ opacity: 0 }}
           animate={play ? { opacity: 1 } : {}}
           transition={{ duration: 1, delay: 1.2 }}
-          className="mt-12 flex items-center justify-between border-t border-line pt-5 md:mt-16"
+          className="mt-10 flex items-center justify-between gap-6 border-t border-line pt-5 md:mt-14"
         >
-          <span className="eyebrow">Scorri per iniziare il viaggio</span>
-          <span aria-hidden className="relative block h-9 w-[22px] rounded-full border border-line-strong">
+          <ul className="flex flex-wrap gap-2">
+            {offers.map((o) => (
+              <li key={o} className="inline-flex items-center gap-2 rounded-full border border-line bg-white/[0.03] py-1.5 pr-3.5 pl-2 text-[13px] text-fg/90 backdrop-blur-md">
+                <span className="flex h-5 w-5 items-center justify-center rounded-full bg-accent text-accent-ink">
+                  <Icon name="check" size={12} />
+                </span>
+                {o}
+              </li>
+            ))}
+          </ul>
+          <span aria-hidden className="relative hidden h-9 w-[22px] shrink-0 rounded-full border border-line-strong lg:block">
             <motion.span
               className="absolute top-1.5 left-1/2 h-2 w-[3px] -translate-x-1/2 rounded-full bg-accent"
               animate={{ y: [0, 12, 0], opacity: [1, 0.2, 1] }}
               transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
             />
           </span>
-          <span className="eyebrow hidden sm:inline">Strategia · Design · Foto · Sviluppo · Crescita</span>
+          <span className="eyebrow hidden xl:inline">Scorri per iniziare</span>
         </motion.div>
       </motion.div>
     </section>

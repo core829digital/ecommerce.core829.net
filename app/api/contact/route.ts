@@ -26,7 +26,11 @@ type Incoming = {
   message?: unknown;
   consent?: unknown;
   hp?: unknown; // campo trappola anti-bot (nascosto agli utenti)
+  interest?: unknown;
 };
+
+// valori ammessi per "Cosa ti interessa?" (stessi del modulo)
+const INTERESTS = new Set(["Chiamata gratuita", "Bozza gratuita", "Preventivo"]);
 
 const str = (v: unknown, max: number) => (typeof v === "string" ? v.trim().slice(0, max) : "");
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -65,6 +69,7 @@ export async function POST(req: Request) {
   const budget = str(data.budget, 120);
   const message = str(data.message, 5000);
   const consent = data.consent === true;
+  const interest = typeof data.interest === "string" && INTERESTS.has(data.interest) ? data.interest : "";
 
   const fields: string[] = [];
   if (name.length < 2) fields.push("name");
@@ -80,7 +85,7 @@ export async function POST(req: Request) {
   // - service "": il CRM non prevede ancora "E-commerce" tra i valori ammessi → "Non ancora deciso";
   //   provenienza e servizio sono indicati in testa al messaggio.
   // - website "": su core829.net "website" è il campo trappola anti-bot, va lasciato vuoto.
-  const intro = [`[Richiesta da ${SOURCE} · Servizio: E-commerce]`];
+  const intro = [`[Richiesta da ${SOURCE} · Servizio: E-commerce${interest ? ` · Interesse: ${interest}` : ""}]`];
   if (site) intro.push(`Sito attuale: ${site}`);
 
   const payload = {

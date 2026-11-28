@@ -1,6 +1,6 @@
 /**
  * Tutti i testi della landing page in un unico punto.
- * Modificare qui per aggiornare il copy (o per aggiungere altre lingue).
+ * Tono: parole semplici, frasi brevi, offerte gratuite in evidenza.
  */
 
 export const site = {
@@ -8,28 +8,32 @@ export const site = {
   product: "E-commerce",
   url: "https://ecommerce.core829.net",
   mainSite: "https://core829.net",
+  portfolio: "https://core829.net/it#clienti",
   company: "CORE829 SRL",
   country: "Romania",
-  // Link reali dal sito principale core829.net
   booking: "https://bookings.core829.net/book/intro-call?lang=it",
   portal: "https://portal.core829.net",
   salesEmail: "sales@core829.net",
+  whatsapp: {
+    number: "+39 348 512 9616",
+    href: "https://wa.me/393485129616?text=" + encodeURIComponent("Ciao CORE829, vorrei informazioni per il mio e-commerce."),
+  },
 };
 
 export const nav = [
+  { label: "Chi siamo", href: "#chi-siamo", featured: false },
+  { label: "Casi studio", href: "#casi-studio", featured: false },
   { label: "Framework CORE", href: "#framework", featured: true },
-  { label: "Metodo", href: "#metodo" },
-  { label: "Servizi", href: "#servizi" },
-  { label: "FAQ", href: "#faq" },
+  { label: "Come cominciare", href: "#come-cominciare", featured: false },
+  { label: "Risorse gratuite", href: "#risorse", featured: false },
 ];
 
 export const header = {
   portal: "Area clienti",
-  booking: "Prenota",
-  sales: "Contatta le vendite",
+  whatsapp: "WhatsApp",
+  booking: "Prenota la chiamata",
 };
 
-/** Footer: stessi contenuti e struttura di core829.net (link assoluti al sito principale). */
 export const footer = {
   tagline: "Il reparto e-commerce di CORE829: negozi online progettati con il Framework CORE e costruiti per vendere.",
   department: "E-commerce",
@@ -118,11 +122,14 @@ export const footer = {
 
 export const hero = {
   eyebrow: "Nuovo: e-commerce con il Framework CORE",
-  titleLines: ["Non costruiamo", "negozi online.", "Costruiamo negozi", "che vendono."],
-  sub: "Con il Framework CORE trasformiamo la tua azienda in un e-commerce che lavora per te, 24 ore su 24. Strategia, design, foto, video, sviluppo e marketing: un solo team, un solo metodo.",
-  ctaPrimary: "Prenota una call",
-  ctaSecondary: "Scopri il metodo",
+  titleLines: ["Da idea", "a e-commerce", "che vende", "davvero."],
+  sub: "Ti aiutiamo ad aprire o rilanciare il tuo negozio online con un metodo semplice e un solo team: strategia, foto, video, sviluppo e pubblicità.",
+  ctaPrimary: "Prenota la chiamata gratuita",
+  ctaWhatsapp: "Scrivici su WhatsApp",
 };
+
+/** Le tre promesse ripetute in hero e in "Come cominciare". */
+export const offers = ["Prima chiamata gratuita", "Bozza gratuita del tuo e-commerce", "Soddisfatti o rimborsati"];
 
 export const marquee = [
   "Strategia",
@@ -138,48 +145,86 @@ export const marquee = [
   "Analytics",
 ];
 
-export const manifesto =
-  "La maggior parte degli e-commerce non fallisce per colpa del prodotto. Fallisce perché viene costruito senza un metodo: bello, forse, ma improvvisato. Noi abbiamo scelto la strada opposta.";
-
-export const stats = {
-  eyebrow: "Il problema, in numeri",
-  title: ["Ogni dettaglio sbagliato", "costa vendite."],
-  items: [
-    {
-      value: 70,
-      suffix: "%",
-      label: "dei carrelli viene abbandonato prima del pagamento.",
-      source: "Baymard Institute, media di 49 studi",
-    },
-    {
-      value: 53,
-      suffix: "%",
-      label: "degli utenti da telefono lascia un sito che impiega più di 3 secondi a caricarsi.",
-      source: "Google / SOASTA Research",
-    },
-    {
-      value: 3,
-      prefix: "< ",
-      suffix: "%",
-      label: "dei visitatori di un e-commerce medio compra davvero qualcosa.",
-      source: "Media di settore, e-commerce globale",
-    },
+export const about = {
+  eyebrow: "Chi siamo",
+  title: ["Un solo team", "per il tuo e-commerce."],
+  body: "CORE829 è un'agenzia digitale che progetta e sviluppa software su misura. Nel reparto e-commerce mettiamo insieme sviluppo, marketing e il nostro studio foto e video: così hai un solo referente, dall'idea fino alle prime vendite.",
+  doneTitle: "Cosa abbiamo fatto",
+  done: [
+    { value: 15, label: "Progetti nel nostro portfolio" },
+    { value: 12, label: "Clienti enterprise seguiti" },
+    { value: 8, label: "Servizi sotto lo stesso tetto" },
   ],
-  outro: "La buona notizia? Sono tutti problemi che si risolvono con il metodo giusto.",
+  services: ["Strategia", "Design", "Foto e video", "Sviluppo", "SEO", "Pubblicità", "Email marketing"],
+  logosTitle: "Hanno scelto CORE829",
+  logos: [
+    { name: "OneSpec", src: "/logos/onespec.webp", w: 127 },
+    { name: "Winex", src: "/logos/winex.webp", w: 101 },
+    { name: "Andromedia Web", src: "/logos/andromedia.webp", w: 244 },
+    { name: "Revive App", src: "/logos/revive.webp", w: 46 },
+    { name: "Bidwyz", src: "/logos/bidwyz.webp", w: 32 },
+    { name: "DBYoung", src: "/logos/dbyoung.webp", w: 40 },
+    { name: "Dottor Canapa", src: "/logos/dottor-canapa.webp", w: 135 },
+    { name: "Sara Calligrafia", src: "/logos/sara-calligrafia.webp", w: 123 },
+    { name: "QuartoAtto", src: "/logos/quartoatto.webp", w: 207 },
+    { name: "Giemme Doors", src: "/logos/giemme-doors.webp", w: 106 },
+    { name: "C'era Una Volta", src: "/logos/cera-una-volta.webp", w: 38 },
+  ],
 };
 
-export const frameworkIntro = {
-  eyebrow: "Cos'è un framework? Spiegato semplice.",
-  title: ["Un framework è", "una ricetta collaudata."],
-  body: "Uno chef stellato non improvvisa: segue una ricetta precisa, con gli ingredienti giusti, nell'ordine giusto. Per questo il piatto è perfetto ogni volta. Il nostro framework è esattamente questo: la ricetta con cui costruiamo ogni e-commerce. Niente tentativi, niente sorprese: ogni passo ha uno scopo, e ogni scopo porta a una vendita.",
-  without: {
-    label: "Senza framework",
-    points: ["Idee sparse", "Fornitori diversi", "Risultati a caso"],
-  },
-  with: {
-    label: "Con il Framework CORE",
-    points: ["Un piano chiaro", "Un solo team", "Risultati misurabili"],
-  },
+export const mission = {
+  eyebrow: "La nostra missione",
+  text: "Aiutiamo le aziende a vendere online con un negozio che le rappresenti davvero: chiaro, veloce e fatto per crescere. Con un metodo semplice e senza parole difficili.",
+};
+
+export type CaseStudy = {
+  name: string;
+  url: string;
+  domain: string;
+  thumb: string;
+  tagline: string;
+  summary: string;
+  did: string[];
+  tags: string[];
+};
+
+/** Casi studio reali, testi dal portfolio di core829.net. */
+export const cases: { eyebrow: string; title: string[]; items: CaseStudy[]; all: string } = {
+  eyebrow: "Casi studio",
+  title: ["Guarda cosa", "abbiamo costruito."],
+  items: [
+    {
+      name: "Dottor Canapa",
+      url: "https://dottorcanapa.com/",
+      domain: "dottorcanapa.com",
+      thumb: "/clients/dottorcanapa.com.webp",
+      tagline: "Negozio online di canapa legale e CBD",
+      summary: "Dal negozio online alla comunicazione: un progetto seguito dall'inizio alla fine.",
+      did: ["Shop online con catalogo per categorie", "Set fotografico dei prodotti", "Grafiche, social e SEO"],
+      tags: ["E-commerce", "SEO", "Marketing"],
+    },
+    {
+      name: "QuartoAtto",
+      url: "https://quartoatto.com/",
+      domain: "quartoatto.com",
+      thumb: "/clients/quartoatto.com.webp",
+      tagline: "Brand di moda: pantaloni Made in Italy",
+      summary: "Uno shop che racconta il marchio quanto lo vende.",
+      did: ["Shop online con collezioni e storia del brand", "Consulenza marketing dedicata", "Grafiche e mail professionale"],
+      tags: ["E-commerce", "Marketing"],
+    },
+    {
+      name: "Giemme Doors & Service",
+      url: "https://core829.net/it#cliente-giemme-doors",
+      domain: "giemmedoors.it",
+      thumb: "/clients/giemmedoors.it.webp",
+      tagline: "Porte da interno e porte blindate a Foligno",
+      summary: "Uno showroom che funziona online: prodotti, preventivi e contatto in un clic.",
+      did: ["Configuratore per i preventivi online", "Contatto rapido via WhatsApp", "Pagine legali GDPR e SEO di base"],
+      tags: ["Web design", "Preventivi online"],
+    },
+  ],
+  all: "Guarda tutti i 15 progetti",
 };
 
 export type Phase = {
@@ -193,87 +238,46 @@ export type Phase = {
 };
 
 export const framework: { eyebrow: string; title: string[]; phases: Phase[] } = {
-  eyebrow: "Il Framework CORE",
-  title: ["4 fasi.", "1 obiettivo: vendere."],
+  eyebrow: "Il nostro metodo",
+  title: ["4 passi.", "1 obiettivo: vendere."],
   phases: [
     {
       letter: "C",
       index: "01",
       name: "Conoscere",
-      tagline: "Prima di disegnare, ascoltiamo.",
-      body: "Studiamo la tua azienda, i tuoi clienti ideali e i tuoi concorrenti. Capiamo cosa ti rende unico e perché qualcuno dovrebbe comprare da te e non da altri.",
-      simple: "Come un sarto che prende le misure prima di tagliare il tessuto.",
-      deliverables: [
-        "Analisi di mercato e concorrenti",
-        "Profilo del cliente ideale",
-        "Strategia di offerta e prezzo",
-        "Obiettivi misurabili",
-      ],
+      tagline: "Prima ascoltiamo.",
+      body: "Studiamo la tua azienda, i tuoi clienti e i tuoi concorrenti. Capiamo perché qualcuno dovrebbe comprare proprio da te.",
+      simple: "Come un sarto che prende le misure prima di tagliare.",
+      deliverables: ["Analisi di mercato e concorrenti", "Il tuo cliente ideale", "Offerta e prezzi giusti"],
     },
     {
       letter: "O",
       index: "02",
       name: "Organizzare",
-      tagline: "Disegniamo il percorso perfetto.",
-      body: "Progettiamo ogni passaggio, dal primo clic al pagamento: come si presentano i prodotti, come si trovano, come si comprano. Partendo dal telefono, perché è lì che compra la maggior parte dei tuoi clienti.",
-      simple: "Come l'architetto che decide dove va ogni stanza prima di posare un mattone.",
-      deliverables: [
-        "Struttura del catalogo",
-        "Percorso d'acquisto senza ostacoli",
-        "Prototipo navigabile mobile-first",
-        "Testi pensati per vendere",
-      ],
+      tagline: "Disegniamo il percorso d'acquisto.",
+      body: "Decidiamo come si presentano i prodotti, come si trovano e come si comprano. Partendo dal telefono, dove compra la maggior parte dei clienti.",
+      simple: "Come l'architetto che decide dove va ogni stanza.",
+      deliverables: ["Catalogo ordinato", "Acquisto in pochi passaggi", "Testi che vendono"],
     },
     {
       letter: "R",
       index: "03",
       name: "Realizzare",
       tagline: "Costruiamo, fotografiamo, filmiamo.",
-      body: "Diamo vita al tuo negozio con un design su misura e una tecnologia veloce e sicura. E qui c'è il nostro vantaggio: foto e video dei tuoi prodotti li realizziamo noi, nel nostro studio.",
-      simple: "Come una cucina dove lo chef coltiva anche i propri ingredienti.",
-      deliverables: [
-        "Design su misura del tuo brand",
-        "Sviluppo veloce e sicuro",
-        "Foto e video prodotto professionali",
-        "Pagamenti, spedizioni e fatture integrati",
-      ],
+      body: "Diamo vita al tuo negozio con un design su misura. Foto e video dei prodotti li facciamo noi, nel nostro studio.",
+      simple: "Come uno chef che coltiva anche i suoi ingredienti.",
+      deliverables: ["Design su misura del tuo brand", "Foto e video professionali", "Pagamenti e spedizioni pronti"],
     },
     {
       letter: "E",
       index: "04",
       name: "Espandere",
-      tagline: "Il lancio non è la fine. È l'inizio.",
-      body: "Portiamo i clienti giusti nel tuo negozio con pubblicità, SEO e email. Misuriamo tutto, ogni mese, e miglioriamo ciò che funziona meno. Il tuo e-commerce cresce, mese dopo mese.",
-      simple: "Come un giardiniere: non basta piantare, bisogna curare ogni giorno.",
-      deliverables: [
-        "Campagne Meta & Google",
-        "SEO per farti trovare",
-        "Email automatiche che recuperano vendite",
-        "Report mensili chiari",
-      ],
+      tagline: "Il lancio è solo l'inizio.",
+      body: "Portiamo nel negozio le persone giuste con pubblicità, Google ed email. Ogni mese misuriamo e miglioriamo.",
+      simple: "Come un giardiniere: non basta piantare, bisogna curare.",
+      deliverables: ["Pubblicità su Meta e Google", "SEO per farti trovare", "Report mensili chiari"],
     },
   ],
-};
-
-export const services = {
-  eyebrow: "Tutto sotto lo stesso tetto",
-  title: ["Un solo team.", "Zero rimbalzi tra fornitori."],
-  items: [
-    { key: "strategy", title: "Strategia", body: "Mercato, posizionamento, offerta e obiettivi chiari prima di iniziare." },
-    { key: "design", title: "UX / UI Design", body: "Un negozio bello da vedere e semplice da usare, cucito sul tuo brand." },
-    { key: "dev", title: "Sviluppo", body: "Veloce, sicuro e pronto a crescere con te. Perfetto su ogni telefono." },
-    { key: "photo", title: "Foto prodotto", body: "Scatti professionali dal nostro studio. I tuoi prodotti, al loro meglio.", highlight: true },
-    { key: "video", title: "Video & Reels", body: "Video che fanno venire voglia di comprare, pronti per social e negozio.", highlight: true },
-    { key: "seo", title: "SEO", body: "Ti facciamo trovare su Google da chi sta già cercando ciò che vendi." },
-    { key: "ads", title: "Advertising", body: "Campagne Meta e Google misurate su vendite reali, non su like." },
-    { key: "pay", title: "Pagamenti & logistica", body: "Carte, wallet, spedizioni e fatturazione collegati e automatici." },
-    { key: "data", title: "Analytics", body: "Sai sempre cosa vende, cosa no e dove investire il prossimo euro." },
-  ],
-  studio: {
-    eyebrow: "Il nostro vantaggio",
-    title: "Nessuna web agency ha il nostro studio foto e video.",
-    body: "CORE829 nasce dalla produzione visiva: photoshooting e filmmaking sono il nostro DNA. Per il tuo e-commerce significa immagini e video coerenti, professionali e realizzati da chi costruisce anche il negozio. Un'unica visione, dal set al checkout.",
-  },
 };
 
 export const build = {
@@ -296,66 +300,113 @@ export const build = {
   },
 };
 
-export const compare = {
-  eyebrow: "La differenza",
-  title: ["Il solito modo", "vs il modo CORE829."],
-  rows: [
-    { old: "5 fornitori diversi, 5 telefonate", new: "1 team, 1 referente dedicato" },
-    { old: "Template uguale a mille altri", new: "Design su misura del tuo brand" },
-    { old: "Foto fatte col telefono o di stock", new: "Foto e video professionali dal nostro studio" },
-    { old: "Lento e scomodo da telefono", new: "Progettato prima di tutto per il telefono" },
-    { old: "Online e poi... silenzio", new: "Crescita misurata e migliorata ogni mese" },
-  ],
+export const gift = {
+  eyebrow: "Il nostro regalo",
+  title: ["Ti regaliamo la bozza", "del tuo e-commerce."],
+  body: "Prima di decidere, vedi come potrebbe essere il tuo negozio. Prepariamo una bozza della pagina principale, su misura per il tuo brand. È gratis e senza impegno.",
+  points: ["Su misura per il tuo brand", "Vedi il risultato prima di decidere", "Gratis e senza impegno"],
+  cta: "Voglio la bozza gratuita",
 };
 
-export const process = {
-  eyebrow: "Come iniziamo",
-  title: ["Tre passi.", "Nessun impegno."],
+export const start = {
+  eyebrow: "Come cominciare",
+  title: ["Tre passi.", "Zero rischi."],
   steps: [
-    { n: "01", title: "Call conoscitiva", body: "Ci racconti la tua azienda e i tuoi obiettivi. Noi ascoltiamo e facciamo le domande giuste." },
-    { n: "02", title: "Proposta su misura", body: "Ricevi un piano chiaro: cosa facciamo, in che ordine, con quali tempi e quale investimento." },
-    { n: "03", title: "Si parte", body: "Avviamo il Framework CORE. Tu segui ogni fase, noi ci occupiamo di tutto il resto." },
+    { n: "01", title: "Chiamata gratuita", body: "Ci racconti il tuo progetto. Facciamo un audit gratuito del tuo negozio o della tua idea." },
+    { n: "02", title: "Bozza gratuita", body: "Ricevi la bozza del tuo e-commerce e un preventivo chiaro, senza costi nascosti." },
+    { n: "03", title: "Si parte", body: "Costruiamo il tuo negozio insieme. Tu segui ogni passo, noi pensiamo al resto." },
+  ],
+  guaranteeTitle: "Soddisfatti o rimborsati",
+  guaranteeBody: "Se il lavoro non ti soddisfa, ti restituiamo i soldi. Le condizioni sono scritte in modo chiaro nel preventivo, prima di iniziare.",
+  cta: "Prenota la chiamata gratuita",
+};
+
+export type Resource = { kind: "list" | "link"; title: string; body: string; items?: string[]; cta: string };
+
+export const resources: { eyebrow: string; title: string[]; items: Resource[] } = {
+  eyebrow: "Risorse gratuite",
+  title: ["Strumenti utili,", "gratis."],
+  items: [
+    {
+      kind: "list",
+      title: "Checklist: 10 controlli prima di lanciare",
+      body: "Verifica in 5 minuti se il tuo e-commerce è pronto a vendere.",
+      cta: "Apri la checklist",
+      items: [
+        "Il sito si apre velocemente anche dal telefono",
+        "Si compra in pochi passaggi, anche senza registrarsi",
+        "Ogni prodotto ha foto belle e una descrizione chiara",
+        "Prezzo, spedizione e tempi di consegna si vedono prima di pagare",
+        "Ci sono più modi per pagare: carta, PayPal, Apple Pay o Google Pay",
+        "Resi e garanzie sono spiegati in parole semplici",
+        "Privacy, cookie e condizioni di vendita sono in regola",
+        "Gli strumenti per misurare visite e vendite sono attivi",
+        "Le pagine prodotto sono pensate per farsi trovare su Google",
+        "Il cliente può farti una domanda in un attimo, per esempio su WhatsApp",
+      ],
+    },
+    {
+      kind: "list",
+      title: "8 domande da fare prima di scegliere un'agenzia",
+      body: "Le domande giuste per non avere sorprese dopo.",
+      cta: "Leggi le domande",
+      items: [
+        "Mi mostrate e-commerce che avete già realizzato?",
+        "Il negozio sarà mio: dominio, dati e account?",
+        "Chi si occupa di foto e testi dei prodotti?",
+        "Cosa è incluso nel prezzo e cosa no?",
+        "Quanto costa mantenerlo ogni mese?",
+        "Potrò aggiornarlo da solo?",
+        "Come mi aiutate a portare visite e vendite dopo il lancio?",
+        "Cosa succede se il risultato non mi soddisfa?",
+      ],
+    },
+    {
+      kind: "link",
+      title: "Audit gratuito del tuo negozio",
+      body: "Analizziamo il tuo e-commerce, o la tua idea, durante la chiamata gratuita.",
+      cta: "Prenota l'audit",
+    },
   ],
 };
 
 export const faq = {
   eyebrow: "Domande frequenti",
-  title: ["Tutto quello che", "vorresti sapere."],
+  title: ["Hai ancora", "qualche dubbio?"],
   items: [
     {
-      q: "Quanto costa un e-commerce con CORE829?",
-      a: "Dipende da quanti prodotti hai, dalle funzioni che ti servono e dai servizi che scegli (ad esempio foto, video o pubblicità). Dopo la call conoscitiva ricevi una proposta chiara e dettagliata, senza costi nascosti.",
-    },
-    {
-      q: "Quanto tempo serve per andare online?",
-      a: "Dipende dalla dimensione del progetto. Nella proposta trovi una tabella di marcia con le date di ogni fase del Framework CORE, così sai sempre a che punto siamo.",
+      q: "Quanto costa un e-commerce?",
+      a: "Dipende da quanti prodotti hai e dai servizi che ti servono. Dopo la chiamata gratuita ricevi un preventivo chiaro, senza costi nascosti.",
     },
     {
       q: "Non sono esperto di tecnologia. È un problema?",
-      a: "Assolutamente no. Il framework esiste proprio per questo: ci occupiamo noi della parte tecnica e ti spieghiamo ogni passaggio in modo semplice. Alla fine saprai gestire il tuo negozio in autonomia.",
+      a: "No. Pensiamo noi alla parte tecnica e ti spieghiamo tutto con parole semplici. Alla fine saprai gestire il negozio da solo.",
     },
     {
       q: "Ho già un e-commerce. Potete migliorarlo?",
-      a: "Sì. Partiamo dalla fase Conoscere: analizziamo il tuo negozio attuale, troviamo cosa frena le vendite e ti proponiamo se conviene migliorarlo o ricostruirlo.",
+      a: "Sì. Con l'audit gratuito troviamo cosa frena le vendite e ti diciamo se conviene migliorarlo o rifarlo.",
     },
     {
-      q: "Le foto e i video sono inclusi?",
-      a: "Possono esserlo. È uno dei nostri punti di forza: avendo un nostro studio di produzione, possiamo realizzare foto e video dei tuoi prodotti come parte del progetto.",
+      q: "Come funziona \"soddisfatti o rimborsati\"?",
+      a: "Se il lavoro non ti soddisfa, ti restituiamo i soldi. Trovi le condizioni scritte nel preventivo, prima di firmare.",
     },
   ],
 };
 
+export const interests = ["Chiamata gratuita", "Bozza gratuita", "Preventivo"] as const;
+
 export const cta = {
   eyebrow: "Il prossimo passo",
-  title: ["Pronto a", "vendere online?"],
-  sub: "Raccontaci il tuo progetto. Ti rispondiamo entro un giorno lavorativo con le prime idee.",
+  title: ["Parliamo del", "tuo e-commerce."],
+  sub: "Scegli tu come: una chiamata gratuita, un messaggio su WhatsApp o il modulo qui sotto. Ti rispondiamo in fretta.",
   form: {
+    interest: "Cosa ti interessa?",
     name: "Nome e cognome",
     company: "Azienda",
     email: "Email",
     site: "Sito attuale (se ce l'hai)",
     budget: "Budget indicativo (facoltativo)",
-    message: "Raccontaci cosa vendi e cosa vorresti ottenere",
+    message: "Cosa vendi e cosa vorresti ottenere?",
     submit: "Invia la richiesta",
     submitting: "Invio in corso…",
     consentBefore: "Acconsento al trattamento dei miei dati per essere ricontattato da CORE829 SRL, come descritto nella ",
