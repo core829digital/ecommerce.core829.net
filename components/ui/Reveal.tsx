@@ -1,10 +1,31 @@
 "use client";
 
 import { motion, type Variants } from "framer-motion";
-import type { ReactNode } from "react";
+import { cloneElement, isValidElement, type ReactElement, type ReactNode } from "react";
 import clsx from "clsx";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
+
+/** Le parole con il trattino (es. "e-commerce") non vanno mai a capo a metà. */
+function keepHyphenated(node: ReactNode): ReactNode {
+  if (typeof node === "string") {
+    if (!node.includes("-")) return node;
+    return node.split(/(\s+)/).map((part, i) =>
+      part.includes("-") ? (
+        <span key={i} className="whitespace-nowrap">
+          {part}
+        </span>
+      ) : (
+        part
+      ),
+    );
+  }
+  if (isValidElement(node)) {
+    const el = node as ReactElement<{ children?: ReactNode }>;
+    if (typeof el.props.children === "string") return cloneElement(el, {}, keepHyphenated(el.props.children));
+  }
+  return node;
+}
 
 /** Titolo a righe che emergono dal basso (maschera). */
 export function LineReveal({
@@ -39,7 +60,7 @@ export function LineReveal({
       {lines.map((l, i) => (
         <span key={i} className="split-line block">
           <motion.span variants={line} className={clsx("block origin-top-left will-change-transform", lineClassName?.(i))}>
-            {l}
+            {keepHyphenated(l)}
           </motion.span>
         </span>
       ))}

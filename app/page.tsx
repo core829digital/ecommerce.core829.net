@@ -3,6 +3,7 @@ import Nav from "@/components/ui/Nav";
 import Hero from "@/components/sections/Hero";
 import Marquee from "@/components/sections/Marquee";
 import About from "@/components/sections/About";
+import BuildList from "@/components/sections/BuildList";
 import Manifesto from "@/components/sections/Manifesto";
 import Cases from "@/components/sections/Cases";
 import Framework from "@/components/sections/Framework";
@@ -23,8 +24,9 @@ export default function Page() {
         <Hero />
         <Marquee />
         <About />
-        <Manifesto />
+        <BuildList />
         <Cases />
+        <Manifesto />
         <Framework />
         <BuildDemo />
         <Gift />

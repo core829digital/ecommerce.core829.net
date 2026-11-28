@@ -42,7 +42,7 @@ export default function Hero() {
           play={play}
           delay={0.15}
           lines={hero.titleLines.map((l, i) =>
-            i === 3 ? (
+            i >= 2 ? (
               <span key={i} className="accent-word text-accent">
                 {l}
               </span>
@@ -50,7 +50,6 @@ export default function Hero() {
               l
             ),
           )}
-          lineClassName={(i) => (i < 2 ? "text-fg/35" : undefined)}
           className="max-w-[14ch] text-[13.5vw] leading-[0.9] font-medium tracking-[-0.055em] sm:text-[11vw] lg:text-[7.4vw] xl:text-[112px]"
         />
 

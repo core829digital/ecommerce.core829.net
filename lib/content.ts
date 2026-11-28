@@ -22,10 +22,10 @@ export const site = {
 
 export const nav = [
   { label: "Chi siamo", href: "#chi-siamo", featured: false },
+  { label: "Cosa costruiamo", href: "#cosa-costruiamo", featured: false },
   { label: "Casi studio", href: "#casi-studio", featured: false },
   { label: "Framework CORE", href: "#framework", featured: true },
   { label: "Come cominciare", href: "#come-cominciare", featured: false },
-  { label: "Risorse gratuite", href: "#risorse", featured: false },
 ];
 
 export const header = {
@@ -121,9 +121,9 @@ export const footer = {
 };
 
 export const hero = {
-  eyebrow: "Nuovo: e-commerce con il Framework CORE",
-  titleLines: ["Da idea", "a e-commerce", "che vende", "davvero."],
-  sub: "Ti aiutiamo ad aprire o rilanciare il tuo negozio online con un metodo semplice e un solo team: strategia, foto, video, sviluppo e pubblicità.",
+  eyebrow: "Nuovo: sviluppo e-commerce con il Framework CORE",
+  titleLines: ["Costruiamo", "il tuo e-commerce,", "pronto", "a vendere."],
+  sub: "Progettiamo e sviluppiamo il tuo negozio online su misura: design, catalogo, pagamenti, spedizioni e foto dei prodotti. E quando sei online, se vuoi, ti aiutiamo anche a crescere.",
   ctaPrimary: "Prenota la chiamata gratuita",
   ctaWhatsapp: "Scrivici su WhatsApp",
 };
@@ -132,30 +132,30 @@ export const hero = {
 export const offers = ["Prima chiamata gratuita", "Bozza gratuita del tuo e-commerce", "Soddisfatti o rimborsati"];
 
 export const marquee = [
-  "Strategia",
-  "UX / UI Design",
   "Sviluppo su misura",
-  "Foto prodotto",
-  "Video & Reels",
-  "SEO",
-  "Pagamenti",
+  "Design UX / UI",
+  "Catalogo prodotti",
+  "Carrello e checkout",
+  "Pagamenti online",
   "Spedizioni",
-  "Advertising",
-  "Email marketing",
-  "Analytics",
+  "Foto prodotto",
+  "Video",
+  "SEO tecnica",
+  "Integrazioni",
+  "Crescita",
 ];
 
 export const about = {
   eyebrow: "Chi siamo",
-  title: ["Un solo team", "per il tuo e-commerce."],
-  body: "CORE829 è un'agenzia digitale che progetta e sviluppa software su misura. Nel reparto e-commerce mettiamo insieme sviluppo, marketing e il nostro studio foto e video: così hai un solo referente, dall'idea fino alle prime vendite.",
+  title: ["Costruiamo e-commerce", "dalla A alla Z."],
+  body: "CORE829 è un'agenzia digitale che progetta e sviluppa software su misura. Nel reparto e-commerce costruiamo negozi online completi: design, sviluppo, pagamenti, spedizioni e foto dei prodotti nel nostro studio. Un solo team e un solo referente, dall'idea al primo ordine.",
   doneTitle: "Cosa abbiamo fatto",
   done: [
     { value: 15, label: "Progetti nel nostro portfolio" },
     { value: 12, label: "Clienti enterprise seguiti" },
     { value: 8, label: "Servizi sotto lo stesso tetto" },
   ],
-  services: ["Strategia", "Design", "Foto e video", "Sviluppo", "SEO", "Pubblicità", "Email marketing"],
+  services: ["Design su misura", "Sviluppo", "Catalogo e checkout", "Pagamenti", "Spedizioni", "Foto e video", "SEO tecnica", "Crescita"],
   logosTitle: "Hanno scelto CORE829",
   logos: [
     { name: "OneSpec", src: "/logos/onespec.webp", w: 127 },
@@ -174,7 +174,25 @@ export const about = {
 
 export const mission = {
   eyebrow: "La nostra missione",
-  text: "Aiutiamo le aziende a vendere online con un negozio che le rappresenti davvero: chiaro, veloce e fatto per crescere. Con un metodo semplice e senza parole difficili.",
+  text: "Costruire per ogni azienda un negozio online che la rappresenti davvero: chiaro, veloce e solido, fatto per vendere. Con un metodo semplice e senza parole difficili.",
+};
+
+/** Cosa include il negozio che costruiamo: la parte concreta del servizio. */
+export const buildList = {
+  eyebrow: "Cosa costruiamo",
+  title: ["Un e-commerce completo,", "pronto dal primo giorno."],
+  items: [
+    { icon: "design", title: "Design su misura", body: "Il negozio ha la faccia del tuo brand, non di un template." },
+    { icon: "tag", title: "Catalogo prodotti", body: "Categorie, varianti e filtri per trovare tutto in un attimo." },
+    { icon: "cart", title: "Carrello e checkout", body: "Si compra in pochi passaggi, anche dal telefono." },
+    { icon: "pay", title: "Pagamenti online", body: "Carta, PayPal, Apple Pay e Google Pay." },
+    { icon: "ship", title: "Spedizioni", body: "Costi, tempi e tracciamento chiari per il cliente." },
+    { icon: "data", title: "Pannello di gestione", body: "Prodotti, ordini e clienti in un posto solo." },
+    { icon: "photo", title: "Foto e video prodotto", body: "Realizzati nel nostro studio, pronti per il negozio." },
+    { icon: "seo", title: "Veloce e trovabile", body: "Pagine leggere e SEO tecnica fin dal primo giorno." },
+  ],
+  growth: "E dopo il lancio? Se vuoi, ti aiutiamo anche a crescere: SEO, pubblicità ed email.",
+  growthCta: "Scopri il metodo",
 };
 
 export type CaseStudy = {
@@ -239,49 +257,49 @@ export type Phase = {
 
 export const framework: { eyebrow: string; title: string[]; phases: Phase[] } = {
   eyebrow: "Il nostro metodo",
-  title: ["4 passi.", "1 obiettivo: vendere."],
+  title: ["4 passi.", "1 negozio pronto a vendere."],
   phases: [
     {
       letter: "C",
       index: "01",
       name: "Conoscere",
-      tagline: "Prima ascoltiamo.",
-      body: "Studiamo la tua azienda, i tuoi clienti e i tuoi concorrenti. Capiamo perché qualcuno dovrebbe comprare proprio da te.",
+      tagline: "Prima di costruire, ascoltiamo.",
+      body: "Studiamo la tua azienda, i tuoi prodotti e i tuoi clienti. Decidiamo insieme cosa deve fare il tuo negozio, prima di scrivere una riga di codice.",
       simple: "Come un sarto che prende le misure prima di tagliare.",
-      deliverables: ["Analisi di mercato e concorrenti", "Il tuo cliente ideale", "Offerta e prezzi giusti"],
+      deliverables: ["Cosa deve fare il negozio", "Il tuo cliente ideale", "Analisi dei concorrenti"],
     },
     {
       letter: "O",
       index: "02",
       name: "Organizzare",
-      tagline: "Disegniamo il percorso d'acquisto.",
-      body: "Decidiamo come si presentano i prodotti, come si trovano e come si comprano. Partendo dal telefono, dove compra la maggior parte dei clienti.",
+      tagline: "Progettiamo il negozio.",
+      body: "Disegniamo come si presentano i prodotti, come si trovano e come si comprano. Partendo dal telefono, dove compra la maggior parte dei clienti.",
       simple: "Come l'architetto che decide dove va ogni stanza.",
-      deliverables: ["Catalogo ordinato", "Acquisto in pochi passaggi", "Testi che vendono"],
+      deliverables: ["Struttura del catalogo", "Prototipo da provare", "Acquisto in pochi passaggi"],
     },
     {
       letter: "R",
       index: "03",
       name: "Realizzare",
-      tagline: "Costruiamo, fotografiamo, filmiamo.",
-      body: "Diamo vita al tuo negozio con un design su misura. Foto e video dei prodotti li facciamo noi, nel nostro studio.",
+      tagline: "Sviluppiamo il tuo e-commerce.",
+      body: "Costruiamo il negozio con un design su misura: veloce, sicuro e facile da gestire. Foto e video dei prodotti li facciamo noi, nel nostro studio.",
       simple: "Come uno chef che coltiva anche i suoi ingredienti.",
-      deliverables: ["Design su misura del tuo brand", "Foto e video professionali", "Pagamenti e spedizioni pronti"],
+      deliverables: ["Sviluppo su misura", "Pagamenti e spedizioni pronti", "Foto e video professionali"],
     },
     {
       letter: "E",
       index: "04",
       name: "Espandere",
-      tagline: "Il lancio è solo l'inizio.",
-      body: "Portiamo nel negozio le persone giuste con pubblicità, Google ed email. Ogni mese misuriamo e miglioriamo.",
+      tagline: "Lanciamo, e poi cresciamo insieme.",
+      body: "Mettiamo online il negozio dopo averlo provato a fondo. Poi, se vuoi, ti aiutiamo a portare visite e vendite con SEO, pubblicità ed email.",
       simple: "Come un giardiniere: non basta piantare, bisogna curare.",
-      deliverables: ["Pubblicità su Meta e Google", "SEO per farti trovare", "Report mensili chiari"],
+      deliverables: ["Lancio e test completi", "Ti insegniamo a gestirlo", "Crescita: SEO e pubblicità"],
     },
   ],
 };
 
 export const build = {
-  eyebrow: "Guarda come nasce",
+  eyebrow: "Guarda come lo costruiamo",
   title: ["Dalla tua idea", "al primo ordine."],
   steps: ["Il tuo brand", "Le tue foto", "I tuoi prodotti", "Il carrello", "Il primo ordine"],
   store: {
@@ -379,8 +397,8 @@ export const faq = {
       a: "Dipende da quanti prodotti hai e dai servizi che ti servono. Dopo la chiamata gratuita ricevi un preventivo chiaro, senza costi nascosti.",
     },
     {
-      q: "Non sono esperto di tecnologia. È un problema?",
-      a: "No. Pensiamo noi alla parte tecnica e ti spieghiamo tutto con parole semplici. Alla fine saprai gestire il negozio da solo.",
+      q: "Potrò gestire prodotti e ordini da solo?",
+      a: "Sì. Costruiamo il negozio perché sia facile da usare e ti insegniamo a gestire prodotti, ordini e clienti. Non serve essere esperti di tecnologia.",
     },
     {
       q: "Ho già un e-commerce. Potete migliorarlo?",
@@ -406,7 +424,7 @@ export const cta = {
     email: "Email",
     site: "Sito attuale (se ce l'hai)",
     budget: "Budget indicativo (facoltativo)",
-    message: "Cosa vendi e cosa vorresti ottenere?",
+    message: "Che e-commerce vuoi costruire? Cosa vendi?",
     submit: "Invia la richiesta",
     submitting: "Invio in corso…",
     consentBefore: "Acconsento al trattamento dei miei dati per essere ricontattato da CORE829 SRL, come descritto nella ",
