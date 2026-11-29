@@ -1,9 +1,10 @@
-import { cases, site } from "@/lib/content";
+import type { Content } from "@/lib/content";
 import Icon from "../ui/Icon";
 import { Eyebrow, FadeUp, LineReveal } from "../ui/Reveal";
 
 /** Casi studio reali (dal portfolio di core829.net). */
-export default function Cases() {
+export default function Cases({ c: content }: { c: Content }) {
+  const { cases, site, ui } = content;
   return (
     <section id="casi-studio" data-scene='{"morph":1,"x":0,"y":0,"scale":1.5,"opacity":0.16}' className="relative z-10 py-24 md:py-32">
       <div className="container-x">
@@ -24,7 +25,7 @@ export default function Cases() {
         </div>
 
         <p className="eyebrow mt-6 flex items-center gap-2 md:hidden" aria-hidden>
-          Scorri per vedere tutto
+          {ui.scrollToSeeAll}
           <svg width="22" height="8" viewBox="0 0 28 10" fill="none"><path d="M0 5h26m0 0L22 1m4 4-4 4" stroke="currentColor" strokeWidth="1.2" /></svg>
         </p>
         <div className="no-scrollbar mt-6 -mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-2 md:mx-0 md:mt-16 md:grid md:grid-cols-3 md:gap-4 md:overflow-visible md:px-0 md:pb-0">
@@ -51,7 +52,7 @@ export default function Cases() {
                     <span className="mt-1 font-mono text-[11px] tracking-[0.14em] text-dim uppercase">{c.domain}</span>
                     <span className="mt-4 text-[15px] leading-relaxed text-muted">{c.tagline}. {c.summary}</span>
                     <span className="mt-4 block">
-                      <span className="eyebrow mb-2 block">Cosa abbiamo fatto</span>
+                      <span className="eyebrow mb-2 block">{ui.whatWeDid}</span>
                       <span className="grid gap-2">
                         {c.did.map((d) => (
                           <span key={d} className="flex items-start gap-2.5 text-[14px] text-fg/90">

@@ -1,4 +1,5 @@
-import { footer as f, site } from "@/lib/content";
+import type { Content } from "@/lib/content";
+import { LangRow } from "@/components/ui/LangSwitch";
 import { AppIcon } from "../ui/Logo";
 import { LucideIcon, SocialIcon } from "../ui/BrandIcons";
 
@@ -12,7 +13,8 @@ const external = (href: string) => (href.startsWith("http") ? { target: "_blank"
  * Footer come su core829.net: tema chiaro (Paper), colonne Servizi / Clienti / Azienda,
  * fascia "surface" con dati societari, contatti e fondatori, barra legale.
  */
-export default function Footer() {
+export default function Footer({ c: content }: { c: Content }) {
+  const { footer: f, site, ui } = content;
   const year = new Date().getFullYear();
   const icon = "h-3.5 w-3.5 shrink-0 text-accent";
 
@@ -103,7 +105,7 @@ export default function Footer() {
           </div>
 
           <div className="md:col-span-2 lg:col-span-6">
-            <p className="text-sm font-semibold text-fg">Founders</p>
+            <p className="text-sm font-semibold text-fg">{ui.founders}</p>
             <ul className="mt-4 grid grid-cols-1 gap-6 sm:grid-cols-2">
               {f.founders.map((p) => (
                 <li key={p.name} className="border-l border-line pl-4">
@@ -129,6 +131,11 @@ export default function Footer() {
         </div>
       </div>
 
+      <div className="border-t border-line">
+        <div className="container-core829 py-5">
+          <LangRow />
+        </div>
+      </div>
       <div className="border-t border-line">
         <div className="container-core829 flex flex-col items-start justify-between gap-4 py-6 md:flex-row md:items-center">
           <p className="text-xs text-muted">

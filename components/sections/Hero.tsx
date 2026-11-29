@@ -2,7 +2,7 @@
 
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
-import { hero, offers, site } from "@/lib/content";
+import { useContent } from "@/lib/content/context";
 import { useIntroDone } from "@/lib/intro";
 import { LineReveal } from "../ui/Reveal";
 import MagneticButton from "../ui/MagneticButton";
@@ -12,6 +12,7 @@ import Icon from "../ui/Icon";
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 export default function Hero() {
+  const { hero, offers, site, ui } = useContent();
   const play = useIntroDone();
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
@@ -100,7 +101,7 @@ export default function Hero() {
               transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
             />
           </span>
-          <span className="eyebrow hidden xl:inline">Scorri per iniziare</span>
+          <span className="eyebrow hidden xl:inline">{ui.scrollToStart}</span>
         </motion.div>
       </motion.div>
     </section>

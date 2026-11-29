@@ -1,9 +1,10 @@
 /**
- * Tutti i testi della landing page in un unico punto.
+ * Testi della landing in ITALIANO (lingua di riferimento: le altre lingue hanno la stessa forma, vedi ./index.ts).
  * Tono: parole semplici, frasi brevi, offerte gratuite in evidenza.
  */
+import type { CaseStudy, InterestKey, Phase, Resource } from "./types";
 
-export const site = {
+const site = {
   brand: "CORE829",
   product: "E-commerce",
   url: "https://ecommerce.core829.net",
@@ -11,7 +12,7 @@ export const site = {
   portfolio: "https://core829.net/it#clienti",
   company: "CORE829 SRL",
   country: "Romania",
-  booking: "https://bookings.core829.net/book/intro-call?lang=it",
+  booking: "https://bookings.core829.net/book/intro-call?lang=it&service=ecommerce",
   portal: "https://portal.core829.net",
   salesEmail: "sales@core829.net",
   whatsapp: {
@@ -20,7 +21,7 @@ export const site = {
   },
 };
 
-export const nav = [
+const nav = [
   { label: "Chi siamo", href: "#chi-siamo", featured: false },
   { label: "Cosa costruiamo", href: "#cosa-costruiamo", featured: false },
   { label: "Casi studio", href: "#casi-studio", featured: false },
@@ -28,13 +29,13 @@ export const nav = [
   { label: "Come cominciare", href: "#come-cominciare", featured: false },
 ];
 
-export const header = {
+const header = {
   portal: "Area clienti",
   whatsapp: "WhatsApp",
   booking: "Prenota la chiamata",
 };
 
-export const footer = {
+const footer = {
   tagline: "Il reparto e-commerce di CORE829: negozi online progettati con il Framework CORE e costruiti per vendere.",
   department: "E-commerce",
   social: [
@@ -43,7 +44,6 @@ export const footer = {
     { name: "TikTok", href: "https://www.tiktok.com/@core829digital" },
     { name: "Threads", href: "https://www.threads.com/@core829.digital" },
     { name: "YouTube", href: "https://www.youtube.com/@core829digital" },
-    { name: "GitHub", href: "https://github.com/core829digital" },
   ],
   columns: [
     {
@@ -120,7 +120,7 @@ export const footer = {
   ],
 };
 
-export const hero = {
+const hero = {
   eyebrow: "Nuovo: sviluppo e-commerce con il Framework CORE",
   titleLines: ["Costruiamo", "il tuo e-commerce,", "pronto", "a vendere."],
   sub: "Progettiamo e sviluppiamo il tuo negozio online su misura: design, catalogo, pagamenti, spedizioni e foto dei prodotti. E quando sei online, se vuoi, ti aiutiamo anche a crescere.",
@@ -129,9 +129,9 @@ export const hero = {
 };
 
 /** Le tre promesse ripetute in hero e in "Come cominciare". */
-export const offers = ["Prima chiamata gratuita", "Bozza gratuita del tuo e-commerce", "Soddisfatti o continuiamo gratis"];
+const offers = ["Prima chiamata gratuita", "Bozza gratuita del tuo e-commerce", "Soddisfatti o continuiamo gratis"];
 
-export const marquee = [
+const marquee = [
   "Sviluppo su misura",
   "Design UX / UI",
   "Catalogo prodotti",
@@ -145,7 +145,7 @@ export const marquee = [
   "Crescita",
 ];
 
-export const about = {
+const about = {
   eyebrow: "Chi siamo",
   title: ["Costruiamo e-commerce", "dalla A alla Z."],
   body: "CORE829 è un'agenzia digitale che progetta e sviluppa software su misura. Nel reparto e-commerce costruiamo negozi online completi: design, sviluppo, pagamenti, spedizioni e foto dei prodotti nel nostro studio. Un solo team e un solo referente, dall'idea al primo ordine.",
@@ -172,13 +172,13 @@ export const about = {
   ],
 };
 
-export const mission = {
+const mission = {
   eyebrow: "La nostra missione",
   text: "Costruire per ogni azienda un negozio online che la rappresenti davvero: chiaro, veloce e solido, fatto per vendere. Con un metodo semplice e senza parole difficili.",
 };
 
 /** Cosa include il negozio che costruiamo: la parte concreta del servizio. */
-export const buildList = {
+const buildList = {
   eyebrow: "Cosa costruiamo",
   title: ["Un e-commerce completo,", "pronto dal primo giorno."],
   items: [
@@ -195,19 +195,9 @@ export const buildList = {
   growthCta: "Scopri il metodo",
 };
 
-export type CaseStudy = {
-  name: string;
-  url: string;
-  domain: string;
-  thumb: string;
-  tagline: string;
-  summary: string;
-  did: string[];
-  tags: string[];
-};
 
 /** Casi studio reali, testi dal portfolio di core829.net. */
-export const cases: { eyebrow: string; title: string[]; items: CaseStudy[]; all: string } = {
+const cases: { eyebrow: string; title: string[]; items: CaseStudy[]; all: string } = {
   eyebrow: "Casi studio",
   title: ["Guarda cosa", "abbiamo costruito."],
   items: [
@@ -245,17 +235,8 @@ export const cases: { eyebrow: string; title: string[]; items: CaseStudy[]; all:
   all: "Guarda tutti i 15 progetti",
 };
 
-export type Phase = {
-  letter: string;
-  index: string;
-  name: string;
-  tagline: string;
-  body: string;
-  simple: string;
-  deliverables: string[];
-};
 
-export const framework: { eyebrow: string; title: string[]; phases: Phase[] } = {
+const framework: { eyebrow: string; title: string[]; phases: Phase[] } = {
   eyebrow: "Il nostro metodo",
   title: ["4 passi.", "1 negozio pronto a vendere."],
   phases: [
@@ -298,7 +279,7 @@ export const framework: { eyebrow: string; title: string[]; phases: Phase[] } = 
   ],
 };
 
-export const build = {
+const build = {
   eyebrow: "Guarda come lo costruiamo",
   title: ["Dalla tua idea", "al primo ordine."],
   steps: ["Il tuo brand", "Le tue foto", "I tuoi prodotti", "Il carrello", "Il primo ordine"],
@@ -318,7 +299,7 @@ export const build = {
   },
 };
 
-export const gift = {
+const gift = {
   eyebrow: "Il nostro regalo",
   title: ["Ti regaliamo la bozza", "del tuo e-commerce."],
   body: "Prima di decidere, vedi come potrebbe essere il tuo negozio. Prepariamo una bozza della pagina principale, su misura per il tuo brand. È gratis e senza impegno.",
@@ -326,7 +307,7 @@ export const gift = {
   cta: "Voglio la bozza gratuita",
 };
 
-export const start = {
+const start = {
   eyebrow: "Come cominciare",
   title: ["Tre passi.", "Zero rischi."],
   steps: [
@@ -339,9 +320,8 @@ export const start = {
   cta: "Prenota la chiamata gratuita",
 };
 
-export type Resource = { kind: "list" | "link"; title: string; body: string; items?: string[]; cta: string };
 
-export const resources: { eyebrow: string; title: string[]; items: Resource[] } = {
+const resources: { eyebrow: string; title: string[]; items: Resource[] } = {
   eyebrow: "Risorse gratuite",
   title: ["Strumenti utili,", "gratis."],
   items: [
@@ -388,7 +368,7 @@ export const resources: { eyebrow: string; title: string[]; items: Resource[] } 
   ],
 };
 
-export const faq = {
+const faq = {
   eyebrow: "Domande frequenti",
   title: ["Hai ancora", "qualche dubbio?"],
   items: [
@@ -411,9 +391,13 @@ export const faq = {
   ],
 };
 
-export const interests = ["Chiamata gratuita", "Bozza gratuita", "Preventivo"] as const;
+const interests: { key: InterestKey; label: string }[] = [
+  { key: "call", label: "Chiamata gratuita" },
+  { key: "draft", label: "Bozza gratuita" },
+  { key: "quote", label: "Preventivo" },
+];
 
-export const cta = {
+const cta = {
   eyebrow: "Il prossimo passo",
   title: ["Parliamo del", "tuo e-commerce."],
   sub: "Scegli tu come: una chiamata gratuita, un messaggio su WhatsApp o il modulo qui sotto. Ti rispondiamo in fretta.",
@@ -437,3 +421,34 @@ export const cta = {
     errorGeneric: "Non siamo riusciti a inviare la richiesta. Riprova tra poco oppure scrivici direttamente a",
   },
 };
+
+/** Testi brevi dell'interfaccia (etichette, accessibilità). */
+const ui = {
+  backToTop: "CORE829 E-commerce, torna all'inizio",
+  mainNav: "Principale",
+  menu: "Menu",
+  contacts: "Contatti",
+  loading: "Caricamento",
+  whatWeDo: "Cosa facciamo",
+  ourServices: "I nostri servizi",
+  founders: "Founders",
+  whatWeDid: "Cosa abbiamo fatto",
+  honeypot: "Non compilare questo campo",
+  scrollToStart: "Scorri per iniziare",
+  inSimpleWords: "In parole semplici",
+  whatYouGet: "Cosa ricevi",
+  keepScrolling: "Continua a scorrere",
+  scrollToSeeAll: "Scorri per vedere tutto",
+  close: "Chiudi",
+  language: "Lingua",
+};
+
+const meta = {
+  title: "CORE829 E-commerce — Negozi online costruiti per vendere",
+  description:
+    "Progettiamo e sviluppiamo il tuo e-commerce su misura: design, catalogo, pagamenti, spedizioni e foto dei prodotti. Prima chiamata e bozza gratuite. CORE829 SRL.",
+  ogTitle: "Costruiamo il tuo e-commerce, pronto a vendere",
+  ogLocale: "it_IT",
+};
+
+export const it = { meta, ui, site, nav, header, footer, hero, offers, marquee, about, mission, buildList, cases, framework, build, gift, start, resources, faq, interests, cta };

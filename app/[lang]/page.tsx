@@ -14,28 +14,36 @@ import Resources from "@/components/sections/Resources";
 import Faq from "@/components/sections/Faq";
 import Cta from "@/components/sections/Cta";
 import Footer from "@/components/sections/Footer";
+import PageView from "@/components/PageView";
+import { notFound } from "next/navigation";
+import { getContent, isLang } from "@/lib/content";
+import { ContentProvider } from "@/lib/content/context";
 
-export default function Page() {
+export default async function Page({ params }: { params: Promise<{ lang: string }> }) {
+  const { lang } = await params;
+  if (!isLang(lang)) notFound();
+  const c = getContent(lang);
   return (
-    <>
+    <ContentProvider c={c} lang={lang}>
+      <PageView lang={lang} />
       <Experience />
       <Nav />
       <main>
         <Hero />
-        <Marquee />
+        <Marquee c={c} />
         <About />
-        <BuildList />
-        <Cases />
+        <BuildList c={c} />
+        <Cases c={c} />
         <Manifesto />
         <Framework />
         <BuildDemo />
-        <Gift />
+        <Gift c={c} />
         <Start />
         <Resources />
         <Faq />
         <Cta />
       </main>
-      <Footer />
-    </>
+      <Footer c={c} />
+    </ContentProvider>
   );
 }

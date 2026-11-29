@@ -3,12 +3,13 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { useState } from "react";
 import clsx from "clsx";
-import { resources, site } from "@/lib/content";
+import { useContent } from "@/lib/content/context";
 import Icon from "../ui/Icon";
 import { Eyebrow, FadeUp, LineReveal } from "../ui/Reveal";
 
 /** Risorse gratuite: contenuti utili leggibili subito, senza download né registrazione. */
 export default function Resources() {
+  const { resources, site, ui } = useContent();
   const [open, setOpen] = useState<number | null>(null);
 
   return (
@@ -42,7 +43,7 @@ export default function Resources() {
                         onClick={() => setOpen(isOpen ? null : i)}
                         className="mt-6 inline-flex h-11 items-center gap-2 rounded-full border border-line-strong px-5 text-[14px] text-fg transition-colors hover:border-fg/60"
                       >
-                        {isOpen ? "Chiudi" : r.cta}
+                        {isOpen ? ui.close : r.cta}
                         <span className={clsx("transition-transform duration-300", isOpen && "rotate-45")}>
                           <Icon name="plus" size={16} />
                         </span>

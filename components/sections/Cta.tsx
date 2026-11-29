@@ -3,7 +3,8 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { useState } from "react";
 import clsx from "clsx";
-import { cta as c, interests, site } from "@/lib/content";
+import type { InterestKey } from "@/lib/content";
+import { useContent, useLang } from "@/lib/content/context";
 import WhatsAppIcon from "../ui/WhatsAppIcon";
 import Icon from "../ui/Icon";
 import { Eyebrow, LineReveal } from "../ui/Reveal";
@@ -52,9 +53,11 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 type Status = "idle" | "submitting" | "success" | "validation" | "rate" | "error";
 
 export default function Cta() {
+  const { cta: c, interests, site, ui } = useContent();
+  const lang = useLang();
   const [status, setStatus] = useState<Status>("idle");
   const [invalid, setInvalid] = useState<string[]>([]);
-  const [interest, setInterest] = useState<string>(interests[0]);
+  const [interest, setInterest] = useState<InterestKey>(interests[0].key);
 
   const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -71,6 +74,7 @@ export default function Cta() {
       consent: fd.get("consent") === "on",
       hp: get("hp_website"),
       interest,
+      lang,
     };
 
     // stessa validazione del server, per un riscontro immediato
@@ -154,14 +158,14 @@ export default function Cta() {
                   <div className="flex flex-wrap gap-2">
                     {interests.map((it) => (
                       <label
-                        key={it}
+                        key={it.key}
                         className={clsx(
                           "inline-flex h-11 cursor-pointer items-center gap-2 rounded-full border px-5 text-[14px] transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-accent",
-                          interest === it ? "border-accent bg-accent text-accent-ink" : "border-line bg-white/[0.03] text-fg hover:border-fg/50",
+                          interest === it.key ? "border-accent bg-accent text-accent-ink" : "border-line bg-white/[0.03] text-fg hover:border-fg/50",
                         )}
                       >
-                        <input type="radio" name="interest" value={it} checked={interest === it} onChange={() => setInterest(it)} className="sr-only" />
-                        {it}
+                        <input type="radio" name="interest" value={it.key} checked={interest === it.key} onChange={() => setInterest(it.key)} className="sr-only" />
+                        {it.label}
                       </label>
                     ))}
                   </div>
@@ -179,7 +183,7 @@ export default function Cta() {
 
                 {/* campo trappola anti-bot: invisibile e fuori dal tab order */}
                 <div aria-hidden className="absolute -left-[9999px] h-px w-px overflow-hidden">
-                  <label htmlFor="f-hp">Non compilare questo campo</label>
+                  <label htmlFor="f-hp">{ui.honeypot}</label>
                   <input id="f-hp" type="text" name="hp_website" tabIndex={-1} autoComplete="off" />
                 </div>
 

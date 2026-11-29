@@ -41,7 +41,14 @@ Ogni push su `main` pubblica in produzione; ogni altro ramo o pull request ricev
 
 ## Struttura
 
-- `lib/content.ts`: **tutti i testi** della pagina (modifica qui il copy).
+- `lib/content/`: **tutti i testi**, una file per lingua: `it.ts` (riferimento), `en.ts`, `ro.ts`, `de.ts`.
+  Le altre lingue hanno la stessa forma dell'italiano (TypeScript segnala ogni testo mancante).
+  Modificando un testo in italiano va aggiornato anche nelle altre tre lingue.
+- Lingue e indirizzi: `/` italiano, `/en`, `/ro`, `/de` (`app/[lang]/`); `proxy.ts` mostra l'italiano su `/`
+  e reindirizza `/it` a `/`. Selettore lingua nell'header, nel menu mobile e nel footer; `hreflang` e sitemap per Google.
+- `app/robots.ts`, `app/sitemap.ts`, `app/[lang]/opengraph-image.tsx` (immagine social per lingua).
+- Visite: `components/PageView.tsx` → `/api/track` → core829.net → portale (sezione Sito, pagina `/ecommerce`
+  nella lingua della visita). Solo un contatore: nessun cookie e nessun dato personale.
 - `lib/scene.ts`: stato condiviso tra scroll e scena 3D.
 - `components/three/ParticleCore.tsx`: scena a particelle che si trasforma lungo il viaggio:
   sfera (Conoscere) → vetrina (Organizzare) → borsa (Realizzare) → nodo (Espandere).
@@ -62,6 +69,8 @@ nello stesso formato JSON: `name, email, company, service, budget, message, cons
 
 - L'inoltro avviene lato server perché `core829.net/api/contact` non invia intestazioni CORS:
   una chiamata diretta dal browser verrebbe bloccata.
+- Lingua e interesse viaggiano come codici (`lang: "de"`, `interest: "draft"`): nel portale arrivano in italiano,
+  con la lingua del cliente in testa al messaggio.
 - Il servizio viene inviato come `service: "E-commerce"` (il portale accetta testo libero): è lo stesso
   valore dell'opzione "E-commerce" del modulo di core829.net, così nel CRM le richieste si filtrano insieme.
   La provenienza resta anche in testa al messaggio (`[Richiesta da ecommerce.core829.net · …]`).
@@ -75,6 +84,6 @@ nello stesso formato JSON: `name, email, company, service, budget, message, cons
 - Garanzia "Soddisfatti o continuiamo gratis": scrivere nel preventivo che le correzioni gratuite
   riguardano quanto concordato (non le richieste nuove) e prevedere l'approvazione a ogni passaggio
   (bozza → design → negozio finito). Definire anche cosa include la bozza gratuita.
-- WhatsApp: numero in `lib/content.ts` (`site.whatsapp`), oggi +39 348 512 9616.
-- Immagine Open Graph per la condivisione social.
-- Facoltativi dal sito principale: selettore lingua, widget Trustpilot, banner cookie (se si aggiungono strumenti di tracciamento).
+- WhatsApp: numero in `lib/content/it.ts` (`site.whatsapp`), oggi +39 348 512 9616.
+- Traduzioni EN/RO/DE: far rileggere da un madrelingua prima di investire in pubblicità in quei mercati.
+- Facoltativi dal sito principale: widget Trustpilot, banner cookie (solo se si aggiungono strumenti di tracciamento).

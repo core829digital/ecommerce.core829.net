@@ -3,10 +3,11 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { useId, useState } from "react";
 import clsx from "clsx";
-import { faq as c } from "@/lib/content";
+import { useContent } from "@/lib/content/context";
 import { Eyebrow, FadeUp, LineReveal } from "../ui/Reveal";
 
 export default function Faq() {
+  const { faq: c } = useContent();
   const [open, setOpen] = useState<number | null>(0);
   const uid = useId();
 

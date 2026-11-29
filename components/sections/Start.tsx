@@ -1,12 +1,13 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { site, start } from "@/lib/content";
+import { useContent } from "@/lib/content/context";
 import MagneticButton from "../ui/MagneticButton";
 import { Eyebrow, FadeUp, LineReveal } from "../ui/Reveal";
 
 /** Come cominciare: 3 passi + garanzia "soddisfatti o continuiamo gratis". */
 export default function Start() {
+  const { site, start } = useContent();
   return (
     <section id="come-cominciare" data-scene='{"morph":3,"x":2.6,"y":0,"scale":0.8,"opacity":0.4}' className="relative z-10 py-24 md:py-32">
       <div className="container-x">

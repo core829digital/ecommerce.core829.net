@@ -1,9 +1,10 @@
-import { buildList } from "@/lib/content";
+import type { Content } from "@/lib/content";
 import Icon from "../ui/Icon";
 import { Eyebrow, FadeUp, LineReveal } from "../ui/Reveal";
 
 /** Cosa costruiamo: le parti concrete del negozio. La crescita resta un passo successivo. */
-export default function BuildList() {
+export default function BuildList({ c: content }: { c: Content }) {
+  const { buildList } = content;
   return (
     <section id="cosa-costruiamo" data-scene='{"morph":1,"x":0,"y":0,"scale":1.5,"opacity":0.14}' className="relative z-10 py-24 md:py-32">
       <div className="container-x">

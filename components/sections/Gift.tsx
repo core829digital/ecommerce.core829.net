@@ -1,10 +1,11 @@
-import { gift } from "@/lib/content";
+import type { Content } from "@/lib/content";
 import Icon from "../ui/Icon";
 import MagneticButton from "../ui/MagneticButton";
 import { Eyebrow, FadeUp, LineReveal } from "../ui/Reveal";
 
 /** Il regalo: bozza gratuita del tuo e-commerce. */
-export default function Gift() {
+export default function Gift({ c: content }: { c: Content }) {
+  const { gift } = content;
   return (
     <section id="regalo" data-scene='{"morph":2,"x":2.5,"y":0,"scale":0.85,"opacity":0.95,"mx":0,"my":1.6,"mopacity":0.3}' className="relative z-10 py-24 md:py-32">
       <div className="container-x">

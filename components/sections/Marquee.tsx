@@ -1,9 +1,10 @@
-import { marquee } from "@/lib/content";
+import type { Content } from "@/lib/content";
 
-export default function Marquee() {
+export default function Marquee({ c: content }: { c: Content }) {
+  const { marquee, ui } = content;
   const items = [...marquee, ...marquee];
   return (
-    <section aria-label="I nostri servizi" className="relative z-10 overflow-hidden border-y border-line bg-bg/60 py-6 backdrop-blur-sm md:py-8">
+    <section aria-label={ui.ourServices} className="relative z-10 overflow-hidden border-y border-line bg-bg/60 py-6 backdrop-blur-sm md:py-8">
       <div className="marquee-track">
         {items.map((m, i) => (
           <span key={i} className="flex shrink-0 items-center gap-8 pr-8 text-[28px] font-medium tracking-[-0.03em] whitespace-nowrap md:gap-12 md:pr-12 md:text-[44px]">

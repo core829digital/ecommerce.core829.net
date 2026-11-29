@@ -2,7 +2,7 @@
 
 import { animate, useInView } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
-import { about } from "@/lib/content";
+import { useContent } from "@/lib/content/context";
 import { Eyebrow, FadeUp, LineReveal } from "../ui/Reveal";
 
 function Counter({ to }: { to: number }) {
@@ -23,6 +23,7 @@ function Counter({ to }: { to: number }) {
 
 /** Chi è CORE829, cosa ha fatto (numeri reali del portfolio) e chi ci ha scelto. */
 export default function About() {
+  const { about, ui } = useContent();
   const logos = [...about.logos, ...about.logos];
   return (
     <section id="chi-siamo" data-scene='{"morph":0,"x":2.6,"y":0,"scale":0.8,"opacity":0.35}' className="relative z-10 py-24 md:py-32">
@@ -37,7 +38,7 @@ export default function About() {
             <p className="mt-8 max-w-[52ch] text-[16px] leading-relaxed text-muted md:text-[18px]">{about.body}</p>
           </FadeUp>
           <FadeUp delay={0.1}>
-            <ul className="mt-8 flex flex-wrap gap-2" aria-label="Cosa facciamo">
+            <ul className="mt-8 flex flex-wrap gap-2" aria-label={ui.whatWeDo}>
               {about.services.map((s) => (
                 <li key={s} className="rounded-full border border-line bg-white/[0.03] px-4 py-2 text-[14px] text-fg/90">
                   {s}

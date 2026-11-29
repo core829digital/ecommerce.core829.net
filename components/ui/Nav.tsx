@@ -3,10 +3,11 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import clsx from "clsx";
-import { header, nav, site } from "@/lib/content";
+import { useContent } from "@/lib/content/context";
 import { useIntroDone } from "@/lib/intro";
 import { LogoSymbol } from "./Logo";
 import WhatsAppIcon from "./WhatsAppIcon";
+import { LangMenu, LangRow } from "./LangSwitch";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -26,6 +27,7 @@ const linkCls =
  * (vetro Ink 55% + blur), simbolo CORE829, link mono maiuscoli e CTA del brand.
  */
 export default function Nav() {
+  const { header, nav, site, ui } = useContent();
   const intro = useIntroDone();
   const [open, setOpen] = useState(false);
   // come su core829.net: barra scura sulle sezioni Ink, chiara quando passa sopra il footer Paper
@@ -81,11 +83,11 @@ export default function Nav() {
               : "border-fg/20 bg-bg/55 shadow-[0_10px_28px_-16px_rgba(0,0,0,0.6)]",
           )}
         >
-          <a href="#top" aria-label="CORE829 E-commerce, torna all'inizio" className="flex min-h-11 min-w-11 shrink-0 items-center justify-center px-2 text-fg xl:px-4">
+          <a href="#top" aria-label={ui.backToTop} className="flex min-h-11 min-w-11 shrink-0 items-center justify-center px-2 text-fg xl:px-4">
             <LogoSymbol className="h-7 w-auto" />
           </a>
 
-          <nav aria-label="Principale" className="hidden items-center xl:flex">
+          <nav aria-label={ui.mainNav} className="hidden items-center xl:flex">
             {nav.map((n) => (
               <a key={n.href} href={n.href} className={linkCls}>
                 {n.featured && <span aria-hidden className="h-1.5 w-1.5 shrink-0 bg-fg" />}
@@ -95,6 +97,7 @@ export default function Nav() {
           </nav>
 
           <div className="flex items-center gap-1">
+            <LangMenu />
             <div className="hidden items-center gap-1 pl-1 xl:flex">
               <a href={site.portal} className={clsx(btnBase, btnGhostDark, "!px-3 2xl:!px-5")}>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden className="h-3.5 w-3.5">
@@ -131,7 +134,7 @@ export default function Nav() {
               onClick={() => setOpen((o) => !o)}
               aria-expanded={open}
               aria-controls="mobile-menu"
-              aria-label="Menu"
+              aria-label={ui.menu}
               className="flex h-11 w-11 items-center justify-center rounded-full text-fg transition-colors hover:bg-fg/5 hover:text-accent active:bg-fg/10 xl:hidden"
             >
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden className="h-5 w-5">
@@ -165,7 +168,7 @@ export default function Nav() {
             transition={{ duration: 0.35, ease: EASE }}
           >
             <ul>
-              {[...nav, { label: "Contatti", href: "#contatto", featured: false }].map((n, i) => (
+              {[...nav, { label: ui.contacts, href: "#contatto", featured: false }].map((n, i) => (
                 <motion.li
                   key={n.href}
                   className="border-b border-line"
@@ -179,7 +182,8 @@ export default function Nav() {
                 </motion.li>
               ))}
             </ul>
-            <div className="mt-8 flex flex-col gap-3">
+            <LangRow className="mt-8" />
+            <div className="mt-6 flex flex-col gap-3">
               <a href={site.booking} target="_blank" rel="noopener noreferrer" className={clsx(btnBase, btnPrimary, "h-12 text-[11px]")}>
                 {header.booking}
               </a>

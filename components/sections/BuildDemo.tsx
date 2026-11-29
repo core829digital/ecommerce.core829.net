@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import clsx from "clsx";
 import { gsap } from "@/lib/gsap";
-import { build as c } from "@/lib/content";
+import { useContent } from "@/lib/content/context";
 import Icon from "../ui/Icon";
 import { Eyebrow, LineReveal } from "../ui/Reveal";
 
@@ -52,6 +52,7 @@ function ProductArt({ i }: { i: number }) {
  * mentre scorri — brand, foto, prodotti, carrello, primo ordine.
  */
 export default function BuildDemo() {
+  const { build: c } = useContent();
   const root = useRef<HTMLElement>(null);
   const [step, setStep] = useState(0);
   const [cart, setCart] = useState(0);

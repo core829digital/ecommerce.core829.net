@@ -27,10 +27,12 @@ type Incoming = {
   consent?: unknown;
   hp?: unknown; // campo trappola anti-bot (nascosto agli utenti)
   interest?: unknown;
+  lang?: unknown;
 };
 
-// valori ammessi per "Cosa ti interessa?" (stessi del modulo)
-const INTERESTS = new Set(["Chiamata gratuita", "Bozza gratuita", "Preventivo"]);
+// "Cosa ti interessa?": il modulo invia la chiave (uguale in ogni lingua); nel portale arriva in italiano.
+const INTERESTS: Record<string, string> = { call: "Chiamata gratuita", draft: "Bozza gratuita", quote: "Preventivo" };
+const LANGS = new Set(["it", "en", "ro", "de"]);
 
 const str = (v: unknown, max: number) => (typeof v === "string" ? v.trim().slice(0, max) : "");
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -69,7 +71,8 @@ export async function POST(req: Request) {
   const budget = str(data.budget, 120);
   const message = str(data.message, 5000);
   const consent = data.consent === true;
-  const interest = typeof data.interest === "string" && INTERESTS.has(data.interest) ? data.interest : "";
+  const interest = typeof data.interest === "string" && Object.hasOwn(INTERESTS, data.interest) ? INTERESTS[data.interest] : "";
+  const lang = typeof data.lang === "string" && LANGS.has(data.lang) ? data.lang : "it";
 
   const fields: string[] = [];
   if (name.length < 2) fields.push("name");
@@ -85,7 +88,7 @@ export async function POST(req: Request) {
   // - service "E-commerce": il portale accetta testo libero (max 100) e lo mostra nelle note del
   //   contatto; è lo stesso valore dell'opzione "E-commerce" del modulo di core829.net.
   // - website "": su core829.net "website" è il campo trappola anti-bot, va lasciato vuoto.
-  const intro = [`[Richiesta da ${SOURCE} · Servizio: E-commerce${interest ? ` · Interesse: ${interest}` : ""}]`];
+  const intro = [`[Richiesta da ${SOURCE} · Servizio: E-commerce${interest ? ` · Interesse: ${interest}` : ""}${lang !== "it" ? ` · Lingua: ${lang.toUpperCase()}` : ""}]`];
   if (site) intro.push(`Sito attuale: ${site}`);
 
   const payload = {
@@ -97,7 +100,7 @@ export async function POST(req: Request) {
     message: `${intro.join("\n")}\n\n${message}`,
     consent: true,
     website: "",
-    locale: "it",
+    locale: lang,
   };
 
   const headers: Record<string, string> = { "Content-Type": "application/json" };

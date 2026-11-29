@@ -4,10 +4,12 @@ import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import { markIntroDone } from "@/lib/intro";
 import { LogoSymbol } from "./Logo";
+import { useContent } from "@/lib/content/context";
 
 const EASE = [0.76, 0, 0.24, 1] as const;
 
 export default function Preloader() {
+  const { ui } = useContent();
   const [count, setCount] = useState(0);
   const [visible, setVisible] = useState(true);
 
@@ -48,7 +50,7 @@ export default function Preloader() {
           initial={{ clipPath: "inset(0 0 0% 0)" }}
           transition={{ duration: 1, ease: EASE }}
           aria-live="polite"
-          aria-label="Caricamento"
+          aria-label={ui.loading}
         >
           <div className="flex items-center justify-between">
             <span className="eyebrow">CORE829 SRL</span>

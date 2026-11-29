@@ -2,10 +2,11 @@
 
 import { useEffect, useRef } from "react";
 import { gsap } from "@/lib/gsap";
-import { mission } from "@/lib/content";
+import { useContent } from "@/lib/content/context";
 
 /** La nostra missione: le parole si "accendono" una alla volta seguendo lo scroll. */
 export default function Manifesto() {
+  const { mission } = useContent();
   const ref = useRef<HTMLParagraphElement>(null);
 
   useEffect(() => {
