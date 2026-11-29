@@ -69,8 +69,8 @@ export default function Hero() {
             transition={{ duration: 1, ease: EASE, delay: 0.85 }}
             className="flex flex-wrap items-center gap-3"
           >
-            <MagneticButton href={site.booking} external cursor="Prenota">{hero.ctaPrimary}</MagneticButton>
-            <MagneticButton href={site.whatsapp.href} external variant="ghost" cursor="WhatsApp">
+            <MagneticButton href={site.booking} external>{hero.ctaPrimary}</MagneticButton>
+            <MagneticButton href={site.whatsapp.href} external variant="ghost">
               <WhatsAppIcon className="h-[18px] w-[18px] text-[#25D366]" />
               {hero.ctaWhatsapp}
             </MagneticButton>

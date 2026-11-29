@@ -35,7 +35,6 @@ export default function Cases() {
                   href={c.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  data-cursor="Visita"
                   className="group flex h-full flex-col overflow-hidden rounded-card border border-line bg-bg-elev/85 p-2.5 backdrop-blur-md transition-[border-color,transform] duration-500 hover:-translate-y-1 hover:border-accent/50"
                 >
                   <span className="relative block aspect-[16/10] overflow-hidden rounded-inner bg-bg">

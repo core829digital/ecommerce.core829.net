@@ -7,7 +7,6 @@ import { gsap, ScrollTrigger } from "@/lib/gsap";
 import { pointer, setSceneTarget, type SceneTarget } from "@/lib/scene";
 import { useReducedMotion } from "@/lib/useMedia";
 import Preloader from "./ui/Preloader";
-import Cursor from "./ui/Cursor";
 import ScrollProgress from "./ui/ScrollProgress";
 
 const ParticleCore = dynamic(() => import("./three/ParticleCore"), { ssr: false });
@@ -97,7 +96,6 @@ export default function Experience() {
     <>
       <ParticleCore reduced={reduced} />
       <ScrollProgress />
-      <Cursor />
       <Preloader />
     </>
   );

@@ -220,7 +220,6 @@ export default function Cta() {
                     type="submit"
                     disabled={status === "submitting"}
                     aria-busy={status === "submitting"}
-                    data-cursor="Invia"
                     className="group relative inline-flex h-14 w-full items-center justify-center gap-3 overflow-hidden rounded-full border border-accent bg-accent px-8 text-[15px] font-medium text-accent-ink transition-colors duration-500 hover:text-fg disabled:cursor-wait disabled:opacity-70 md:w-auto"
                   >
                     <span aria-hidden className="absolute inset-0 translate-y-full rounded-full bg-bg transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-0" />

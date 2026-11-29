@@ -9,14 +9,13 @@ type Props = {
   children: ReactNode;
   variant?: "primary" | "ghost";
   className?: string;
-  cursor?: string;
   onClick?: () => void;
   /** apre in una nuova scheda (link esterni, es. prenotazione) */
   external?: boolean;
 };
 
 /** Bottone "magnetico": segue leggermente il puntatore, con riempimento animato. */
-export default function MagneticButton({ href, children, variant = "primary", className, cursor, onClick, external }: Props) {
+export default function MagneticButton({ href, children, variant = "primary", className, onClick, external }: Props) {
   const ref = useRef<HTMLAnchorElement>(null);
   const x = useMotionValue(0);
   const y = useMotionValue(0);
@@ -39,7 +38,6 @@ export default function MagneticButton({ href, children, variant = "primary", cl
       {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
       onPointerMove={move}
       onPointerLeave={reset}
-      data-cursor={cursor}
       style={{ x: sx, y: sy }}
       className={clsx(
         "group relative inline-flex h-14 items-center gap-3 overflow-hidden rounded-full px-7 text-[15px] font-medium tracking-[-0.01em] transition-colors duration-500",

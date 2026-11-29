@@ -52,7 +52,7 @@ export default function Start() {
                 <p className="mt-2 max-w-[56ch] text-[16px] leading-relaxed text-muted">{start.guaranteeBody}</p>
               </div>
             </div>
-            <MagneticButton href={site.booking} external cursor="Prenota" className="shrink-0">{start.cta}</MagneticButton>
+            <MagneticButton href={site.booking} external className="shrink-0">{start.cta}</MagneticButton>
           </div>
         </FadeUp>
       </div>

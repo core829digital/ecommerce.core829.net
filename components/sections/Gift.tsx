@@ -31,7 +31,7 @@ export default function Gift() {
               </ul>
             </FadeUp>
             <FadeUp delay={0.2} className="mt-9">
-              <MagneticButton href="#contatto" cursor="Bozza">{gift.cta}</MagneticButton>
+              <MagneticButton href="#contatto">{gift.cta}</MagneticButton>
             </FadeUp>
           </div>
         </div>

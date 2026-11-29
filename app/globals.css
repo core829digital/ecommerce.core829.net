@@ -196,12 +196,6 @@ body {
   margin-bottom: -0.08em;
 }
 
-/* Hide native cursor only when the custom cursor is active */
-html.has-cursor,
-html.has-cursor a,
-html.has-cursor button {
-  cursor: none;
-}
 
 /* ───────────────────────── Reduced motion ───────────────────────── */
 @media (prefers-reduced-motion: reduce) {
