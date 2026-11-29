@@ -82,8 +82,8 @@ export async function POST(req: Request) {
   if (limited(ip)) return json(429, { ok: false, error: "rate_limited" });
 
   // Stesso formato del modulo di core829.net/contatti.
-  // - service "": il CRM non prevede ancora "E-commerce" tra i valori ammessi → "Non ancora deciso";
-  //   provenienza e servizio sono indicati in testa al messaggio.
+  // - service "E-commerce": il portale accetta testo libero (max 100) e lo mostra nelle note del
+  //   contatto; è lo stesso valore dell'opzione "E-commerce" del modulo di core829.net.
   // - website "": su core829.net "website" è il campo trappola anti-bot, va lasciato vuoto.
   const intro = [`[Richiesta da ${SOURCE} · Servizio: E-commerce${interest ? ` · Interesse: ${interest}` : ""}]`];
   if (site) intro.push(`Sito attuale: ${site}`);
@@ -92,11 +92,12 @@ export async function POST(req: Request) {
     name,
     email,
     company,
-    service: "",
+    service: "E-commerce",
     budget,
     message: `${intro.join("\n")}\n\n${message}`,
     consent: true,
     website: "",
+    locale: "it",
   };
 
   const headers: Record<string, string> = { "Content-Type": "application/json" };

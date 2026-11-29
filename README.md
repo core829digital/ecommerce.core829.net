@@ -62,8 +62,9 @@ nello stesso formato JSON: `name, email, company, service, budget, message, cons
 
 - L'inoltro avviene lato server perché `core829.net/api/contact` non invia intestazioni CORS:
   una chiamata diretta dal browser verrebbe bloccata.
-- Il servizio "E-commerce" non è tra i valori ammessi dal CRM: si invia `service: ""` e la provenienza
-  è scritta in testa al messaggio (`[Richiesta da ecommerce.core829.net · Servizio: E-commerce]`).
+- Il servizio viene inviato come `service: "E-commerce"` (il portale accetta testo libero): è lo stesso
+  valore dell'opzione "E-commerce" del modulo di core829.net, così nel CRM le richieste si filtrano insieme.
+  La provenienza resta anche in testa al messaggio (`[Richiesta da ecommerce.core829.net · …]`).
 - `website` sul sito principale è il campo anti-bot: va sempre inviato vuoto (il sito del cliente va nel messaggio).
 - Variabili d'ambiente: vedi `.env.example`. La preview statica non include la route: lì il modulo mostra l'errore con l'email di riserva.
 
